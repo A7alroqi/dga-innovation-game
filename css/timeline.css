@@ -6,8 +6,6 @@
 .timeline-container {
     width: 100%;
     max-width: 920px;
-    border: 2px solid red;
-    min-height: 100px;
 }
 
 /* ── Header ─────────────────────────────────────── */
@@ -36,7 +34,6 @@
 .timeline-track {
     position: relative;
     padding: 0.5rem 0 2rem;
-    border: 2px solid green;
 }
 
 /* Centre line */
@@ -62,10 +59,8 @@
     align-items: flex-start;
     position: relative;
     margin-bottom: 3rem;
-    opacity: 1;
+    opacity: 0;
     animation: fadeInUp 0.55s ease forwards;
-    border: 1px solid blue;
-    min-height: 100px;
 }
 
 /* Left side: card left, dot right */
