@@ -471,9 +471,13 @@ html, body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
-    padding: 0 1.5rem 1.5rem;
+    padding: 0 1.5rem 1rem;
     flex: 1;
-    overflow: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--display-primary) transparent;
+    align-content: start;
 }
 
 .dc-card {
@@ -525,9 +529,20 @@ html, body {
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
-    padding: 1.8rem 2.5rem;
+    gap: 0;
     overflow: hidden;
+}
+
+.dcd-body {
+    flex: 1;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding: 1.2rem 2.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--display-primary) transparent;
 }
 
 .dcd-title {
@@ -539,7 +554,8 @@ html, body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     border-bottom: 1px solid var(--display-border);
-    padding-bottom: 0.8rem;
+    padding: 1.2rem 2.5rem 0.8rem;
+    flex-shrink: 0;
 }
 
 .dcd-section {
@@ -561,10 +577,6 @@ html, body {
     font-size: clamp(0.9rem, 2vw, 1.15rem);
     color: rgba(255, 255, 255, 0.82);
     line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .dcd-list {
@@ -610,7 +622,7 @@ html, body {
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0;
     overflow: hidden;
 }
 
@@ -637,71 +649,32 @@ html, body {
     margin-top: 0.25rem;
 }
 
-.dtl-track {
+/* scrollable inner container — used for both timeline and controls */
+.dtl-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 0.5rem 1.5rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+    padding: 1rem 3.5rem 2rem;
+    scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: var(--display-primary) transparent;
 }
+.dtl-scroll::-webkit-scrollbar { width: 5px; }
+.dtl-scroll::-webkit-scrollbar-track { background: transparent; }
+.dtl-scroll::-webkit-scrollbar-thumb { background: var(--display-primary); border-radius: 4px; }
 
-.dtl-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
-    animation: fadeSlideUp 0.45s ease both;
-}
-
-.dtl-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--display-primary);
-    border: 2px solid var(--display-secondary);
+/* scroll hint bar */
+.dtl-scroll-hint {
     flex-shrink: 0;
-    margin-top: 0.55rem;
-    box-shadow: 0 0 8px rgba(0, 180, 204, 0.5);
+    text-align: center;
+    padding: 0.45rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    border-top: 1px solid var(--display-border);
+    letter-spacing: 0.04em;
 }
-
-.dtl-card {
-    background: var(--display-surface);
-    border: 1px solid var(--display-border);
-    border-radius: 10px;
-    padding: 0.6rem 0.9rem;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.dtl-tag {
-    background: rgba(0, 180, 204, 0.15);
-    border: 1px solid rgba(0, 180, 204, 0.3);
-    border-radius: 6px;
-    padding: 0.2rem 0.55rem;
-    font-size: clamp(0.65rem, 1.3vw, 0.8rem);
+.dtl-scroll-hint span {
     color: var(--display-primary);
-    font-weight: 600;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.dtl-year {
-    font-size: clamp(0.75rem, 1.5vw, 0.95rem);
-    font-weight: 800;
-    color: var(--display-secondary);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.dtl-title-text {
-    font-size: clamp(0.8rem, 1.7vw, 1rem);
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.88);
-    line-height: 1.3;
+    font-weight: 700;
 }
 
 .dxo-modal.dxo-incorrect {

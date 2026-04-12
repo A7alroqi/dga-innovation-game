@@ -26,12 +26,27 @@
             case 'culture':        renderCultureDisplay(data);       break;
             case 'culture-detail': renderCultureDetailDisplay(data); break;
             case 'timeline':       renderTimelineDisplay(data);      break;
+            case 'scroll-display': scrollDisplay(data.direction);    break;
         }
     });
 
     function updateScore({ score }) {
         if (scoreEl) scoreEl.textContent = score;
     }
+
+    /* ── Scroll Helper ───────────────────────────────── */
+    function scrollDisplay(direction) {
+        const el = document.getElementById('dtlScroll') ||
+                   document.getElementById('dcScroll')  ||
+                   document.getElementById('dcdScroll');
+        if (!el) return;
+        el.scrollBy({ top: direction === 'down' ? 320 : -320, behavior: 'smooth' });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') scrollDisplay('down');
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp') scrollDisplay('up');
+    });
 
     /* ── IDLE SCREEN ──────────────────────────────── */
     function renderIdle({ page = '' } = {}) {
@@ -223,7 +238,7 @@
                     <div class="dc-title">ثقافة الابتكار الحكومي</div>
                     <div class="dc-subtitle">اختر موضوعاً للاستكشاف</div>
                 </div>
-                <div class="dc-grid">
+                <div class="dc-grid" id="dcScroll">
                     ${cards.map((c, i) => `
                         <div class="dc-card" style="animation-delay:${i * 0.08}s">
                             <div class="dc-card-index">${String(i + 1).padStart(2, '0')}</div>
@@ -232,6 +247,7 @@
                         </div>
                     `).join('')}
                 </div>
+                <div class="dtl-scroll-hint"><span>↑ ↓</span> للتمرير</div>
             </div>
         `;
     }
@@ -244,10 +260,13 @@
         displayContent.innerHTML = `
             <div class="display-culture-detail" dir="rtl">
                 <div class="dcd-title">${content.title}</div>
-                ${fc.definition ? `<div class="dcd-section"><div class="dcd-label">التعريف</div><p class="dcd-text">${fc.definition}</p></div>` : ''}
-                ${fc.characteristics?.length ? `<div class="dcd-section"><div class="dcd-label">الخصائص</div><ul class="dcd-list">${listItems(fc.characteristics)}</ul></div>` : ''}
-                ${fc.importance ? `<div class="dcd-section"><div class="dcd-label">الأهمية</div><p class="dcd-text">${fc.importance}</p></div>` : ''}
-                ${content.example ? `<div class="dcd-example"><span class="dcd-example-label">مثال</span> ${content.example}</div>` : ''}
+                <div class="dcd-body" id="dcdScroll">
+                    ${fc.definition ? `<div class="dcd-section"><div class="dcd-label">التعريف</div><p class="dcd-text">${fc.definition}</p></div>` : ''}
+                    ${fc.characteristics?.length ? `<div class="dcd-section"><div class="dcd-label">الخصائص</div><ul class="dcd-list">${listItems(fc.characteristics)}</ul></div>` : ''}
+                    ${fc.importance ? `<div class="dcd-section"><div class="dcd-label">الأهمية</div><p class="dcd-text">${fc.importance}</p></div>` : ''}
+                    ${content.example ? `<div class="dcd-example"><span class="dcd-example-label">مثال</span> ${content.example}</div>` : ''}
+                </div>
+                <div class="dtl-scroll-hint"><span>↑ ↓</span> للتمرير</div>
             </div>
         `;
     }
@@ -258,20 +277,24 @@
             <div class="display-timeline" dir="rtl">
                 <div class="dtl-header">
                     <div class="dtl-title">الخط الزمني الرقمي للمملكة</div>
-                    <div class="dtl-subtitle">من 1926 إلى هيئة الحكومة الرقمية</div>
+                    <div class="dtl-subtitle">من أولى البنى التحتية للاتصالات عام 1926 إلى هيئة الحكومة الرقمية</div>
                 </div>
-                <div class="dtl-track">
-                    ${events.map((ev, i) => `
-                        <div class="dtl-item" style="animation-delay:${i * 0.06}s">
-                            <div class="dtl-dot"></div>
-                            <div class="dtl-card">
-                                <span class="dtl-tag">${ev.tag}</span>
-                                <div class="dtl-year">${ev.year}</div>
-                                <div class="dtl-title-text">${ev.title}</div>
+                <div class="dtl-scroll" id="dtlScroll">
+                    <div class="timeline-track">
+                        ${events.map((ev, i) => `
+                            <div class="tl-item ${i % 2 === 0 ? 'tl-left' : 'tl-right'}" style="animation-delay:${i * 0.06}s">
+                                <div class="tl-card">
+                                    <span class="tl-tag">${ev.tag}</span>
+                                    <div class="tl-year">${ev.year}</div>
+                                    <h3 class="tl-title">${ev.title}</h3>
+                                    <p class="tl-body">${ev.body}</p>
+                                </div>
+                                <div class="tl-dot"></div>
                             </div>
-                        </div>
-                    `).join('')}
+                        `).join('')}
+                    </div>
                 </div>
+                <div class="dtl-scroll-hint"><span>↑ ↓</span> للتمرير</div>
             </div>
         `;
     }

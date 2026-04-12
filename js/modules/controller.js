@@ -22,6 +22,18 @@ class Controller {
         this.displayMode = JSON.parse(localStorage.getItem('innovateDisplayMode') || 'false');
         this.displayWindow = null;
         this.displayChannel = displayChannel;
+        this.currentDisplayScreen = null;
+        // Arrow key scroll control for display window
+        document.addEventListener('keydown', (e) => {
+            if (!this.displayMode || !this.currentDisplayScreen) return;
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                this.broadcast('scroll-display', { direction: 'down' });
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                this.broadcast('scroll-display', { direction: 'up' });
+            }
+        });
     }
 
     init() {
@@ -99,6 +111,7 @@ class Controller {
         this.router.navigate('home');
         this.view.renderHome();
         this.setupHomePageListeners();
+        this.currentDisplayScreen = null;
         this.broadcast('idle', { page: 'Home' });
     }
 
@@ -126,6 +139,7 @@ class Controller {
         this.router.navigate('timeline');
         this.view.renderTimeline();
         this.setupTimelinePageListeners();
+        this.currentDisplayScreen = 'timeline';
         this.broadcast('timeline', { events: timelineEvents });
     }
 
@@ -140,6 +154,7 @@ class Controller {
         this.router.navigate('culture');
         this.view.renderCulture(cultureContent);
         this.setupCulturePageListeners();
+        this.currentDisplayScreen = 'culture';
         this.broadcast('culture', {
             cards: cultureContent.map(c => ({ id: c.id, title: c.title, description: c.description }))
         });
@@ -163,6 +178,7 @@ class Controller {
                     this.selectedCultureId = cardId;
                     this.view.renderCultureDetail(content);
                     this.setupCultureDetailListeners();
+                    this.currentDisplayScreen = 'culture-detail';
                     this.broadcast('culture-detail', { content });
                 }
             });
