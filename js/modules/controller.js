@@ -24,16 +24,18 @@ class Controller {
         this.displayChannel = displayChannel;
         this.currentDisplayScreen = null;
         // Arrow key scroll control for display window
+        // capture: true — fires BEFORE scroll reaches any main-page element,
+        // so preventDefault() stops the main page from scrolling.
         document.addEventListener('keydown', (e) => {
             if (!this.displayMode || !this.currentDisplayScreen) return;
-            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-                e.preventDefault();
-                this.broadcast('scroll-display', { direction: 'down' });
-            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-                e.preventDefault();
-                this.broadcast('scroll-display', { direction: 'up' });
-            }
-        });
+            const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'];
+            if (!scrollKeys.includes(e.key)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            this.broadcast('scroll-display', {
+                direction: (e.key === 'ArrowDown' || e.key === 'PageDown') ? 'down' : 'up'
+            });
+        }, { capture: true });
     }
 
     init() {
