@@ -1,0 +1,218 @@
+// display.js — Display Window Receiver
+// Listens to BroadcastChannel from the main window and renders game state.
+// This file is intentionally NOT an ES module so display.html can load it
+// with a plain <script> tag (needed for BroadcastChannel + file:// safety).
+
+(function () {
+    const channel = new BroadcastChannel('innovate-display');
+    const displayContent = document.getElementById('displayContent');
+    const scoreEl = document.getElementById('displayScore');
+
+    /* ── Message Routing ─────────────────────────── */
+    channel.addEventListener('message', (e) => {
+        const { type, data } = e.data;
+        switch (type) {
+            case 'idle':          renderIdle(data);          break;
+            case 'quiz':          renderQuiz(data);           break;
+            case 'quiz-feedback': applyQuizFeedback(data);    break;
+            case 'match':         renderMatch(data);          break;
+            case 'xo-board':      renderXOBoard(data);        break;
+            case 'xo-question':   renderXOQuestion(data);     break;
+            case 'xo-feedback':   applyXOFeedback(data);      break;
+            case 'xo-results':    renderXOResults(data);      break;
+            case 'results':       renderResults(data);        break;
+            case 'score':         updateScore(data);          break;
+            case 'ping':          channel.postMessage({ type: 'pong' }); break;
+        }
+    });
+
+    function updateScore({ score }) {
+        if (scoreEl) scoreEl.textContent = score;
+    }
+
+    /* ── IDLE SCREEN ──────────────────────────────── */
+    function renderIdle({ page = '' } = {}) {
+        displayContent.innerHTML = `
+            <div class="display-idle">
+                <div class="idle-logo">IGNITE</div>
+                <div class="idle-tagline">Think it. Play it. Change it.</div>
+                ${page ? `<div class="idle-page-label">${page}</div>` : ''}
+                <div class="idle-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        `;
+    }
+
+    /* ── QUIZ SCREEN ──────────────────────────────── */
+    function renderQuiz({ question, currentQuestion, totalQuestions }) {
+        const progress = Math.round((currentQuestion / totalQuestions) * 100);
+        const letters = ['A', 'B', 'C', 'D'];
+        displayContent.innerHTML = `
+            <div class="display-quiz">
+                <div class="dq-progress-bar">
+                    <div class="dq-progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div class="dq-number">Question ${currentQuestion} of ${totalQuestions}</div>
+                <h2 class="dq-question">${question.question}</h2>
+                <div class="dq-options">
+                    ${question.options.map((opt, i) => `
+                        <div class="dq-option" data-index="${i}">
+                            <span class="dq-option-letter">${letters[i]}</span>
+                            <span class="dq-option-text">${opt}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function applyQuizFeedback({ selectedIndex, correctIndex, isCorrect }) {
+        const options = document.querySelectorAll('.dq-option');
+        if (!options.length) return;
+        if (options[selectedIndex]) {
+            options[selectedIndex].classList.add(isCorrect ? 'dq-correct' : 'dq-incorrect');
+        }
+        if (!isCorrect && options[correctIndex]) {
+            options[correctIndex].classList.add('dq-correct');
+        }
+    }
+
+    /* ── MATCH GAME SCREEN ────────────────────────── */
+    function renderMatch({ terms, definitions, matchedIds, selectedTermId }) {
+        const matched = matchedIds || [];
+        const pairsMatched = matched.length;
+        const total = terms.length;
+
+        displayContent.innerHTML = `
+            <div class="display-match">
+                <h2 class="dm-title">Match the Terms</h2>
+                <p class="dm-progress">${pairsMatched} / ${total} matched</p>
+                <div class="dm-columns">
+                    <div>
+                        <div class="dm-col-title">Terms</div>
+                        ${terms.map(item => `
+                            <div class="dm-item
+                                ${matched.includes(item.id) ? 'dm-matched' : ''}
+                                ${selectedTermId === item.id ? 'dm-selected' : ''}">
+                                ${item.term}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div>
+                        <div class="dm-col-title">Definitions</div>
+                        ${definitions.map(item => `
+                            <div class="dm-item ${matched.includes(item.id) ? 'dm-matched' : ''}">
+                                ${item.definition}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    /* ── XO BOARD SCREEN ──────────────────────────── */
+    function renderXOBoard({ board, difficulty }) {
+        const symbols = { 'X': '❌', 'O': '⭕' };
+        const diffLabel = difficulty
+            ? `Difficulty: <strong>${difficulty.toUpperCase()}</strong>`
+            : '';
+
+        displayContent.innerHTML = `
+            <div class="display-xo">
+                ${diffLabel ? `<div class="dxo-diff">${diffLabel}</div>` : ''}
+                <div class="dxo-board">
+                    ${board.map((cell) => `
+                        <div class="dxo-cell ${cell ? cell.toLowerCase() : 'empty'}">
+                            ${cell ? symbols[cell] : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="dxo-legend">
+                    <span class="dxo-you">❌ You (X)</span>
+                    <span class="dxo-ai">⭕ AI (O)</span>
+                </div>
+            </div>
+        `;
+    }
+
+    /* ── XO QUESTION OVERLAY ──────────────────────── */
+    function renderXOQuestion({ question }) {
+        // Remove any existing overlay
+        const existing = document.getElementById('xoOverlay');
+        if (existing) existing.remove();
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const overlay = document.createElement('div');
+        overlay.className = 'display-xo-overlay';
+        overlay.id = 'xoOverlay';
+        overlay.innerHTML = `
+            <div class="dxo-modal">
+                <div class="dxo-modal-tag">📣 Answer to claim the cell!</div>
+                <h2 class="dxo-modal-question">${question.question}</h2>
+                <div class="dxo-modal-options">
+                    ${question.options.map((opt, i) => `
+                        <div class="dxo-modal-option">
+                            <span class="dxo-opt-letter">${letters[i]}</span>
+                            ${opt}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        displayContent.appendChild(overlay);
+    }
+
+    function applyXOFeedback({ isCorrect }) {
+        const overlay = document.getElementById('xoOverlay');
+        if (!overlay) return;
+        const modal = overlay.querySelector('.dxo-modal');
+        if (modal) {
+            modal.classList.add(isCorrect ? 'dxo-correct' : 'dxo-incorrect');
+        }
+        setTimeout(() => overlay.remove(), 1600);
+    }
+
+    /* ── XO RESULTS (board + score) ─────────────── */
+    function renderXOResults({ board, resultText, score, totalPoints, message }) {
+        const symbols = { 'X': '❌', 'O': '⭕' };
+        const pct = Math.round((score / totalPoints) * 100);
+        const icon = pct >= 40 ? '🎉' : '💪';
+        displayContent.innerHTML = `
+            <div class="display-xo" style="width:100%; max-width:680px; text-align:center;">
+                <div style="font-size:3.5rem; margin-bottom:.5rem;">${icon}</div>
+                <h2 style="font-size:2.2rem; font-weight:900; margin-bottom:.3rem;">${resultText}</h2>
+                <div class="dxo-board" style="margin: 1.2rem auto;">
+                    ${board.map((cell) => `
+                        <div class="dxo-cell ${cell ? cell.toLowerCase() : 'empty'}">
+                            ${cell ? symbols[cell] : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="dr-score">${score}<span class="dr-total">/${totalPoints}</span></div>
+                <div class="dr-pct">${pct}%</div>
+                <div class="dr-message">${message}</div>
+            </div>
+        `;
+    }
+
+    /* ── RESULTS SCREEN ───────────────────────────── */
+    function renderResults({ gameName, score, totalPoints, message }) {
+        const pct = Math.round((score / totalPoints) * 100);
+        const icon = pct >= 70 ? '🎉' : '💪';
+        displayContent.innerHTML = `
+            <div class="display-results">
+                <span class="dr-icon">${icon}</span>
+                <div class="dr-game">${gameName}</div>
+                <div class="dr-score">${score}<span class="dr-total">/${totalPoints}</span></div>
+                <div class="dr-pct">${pct}%</div>
+                <div class="dr-message">${message}</div>
+            </div>
+        `;
+    }
+
+    // Start with idle screen
+    renderIdle({ page: 'Waiting for the game to start...' });
+
+})();

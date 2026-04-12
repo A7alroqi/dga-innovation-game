@@ -1,0 +1,300 @@
+// Controller - Application Logic and Coordination
+
+import cultureContent from '../data/culture.js';
+import View from './view.js';
+import Model from './model.js';
+import Router from './router.js';
+import QuizGame from '../games/quizGame.js';
+import MatchGame from '../games/matchGame.js';
+import XOGame from '../games/xoGame.js';
+import { displayChannel } from './displayChannel.js';
+
+class Controller {
+    constructor() {
+        this.view = new View();
+        this.model = new Model();
+        this.router = new Router();
+        this.currentGame = null;
+        this.selectedCultureId = null;
+        this.selectedXODifficulty = 'medium';
+        // Dual-window display
+        this.displayMode = JSON.parse(localStorage.getItem('innovateDisplayMode') || 'false');
+        this.displayWindow = null;
+        this.displayChannel = displayChannel;
+    }
+
+    init() {
+        this.view.updateScoreDisplay(this.model.getScore());
+        this._updateDisplayModeButton();
+        this._wireDisplayButtons();
+        this.setupHomePageListeners();
+        this.goHome();
+    }
+
+    /* ── Dual-Window Display Methods ───────────────────── */
+
+    // Send a typed broadcast only when extended mode is active
+    broadcast(type, data = {}) {
+        if (this.displayMode) {
+            this.displayChannel.send(type, data);
+        }
+    }
+
+    // Broadcast the current score to the display window
+    broadcastScore() {
+        this.broadcast('score', { score: this.model.getScore() });
+    }
+
+    toggleDisplayMode() {
+        this.displayMode = !this.displayMode;
+        localStorage.setItem('innovateDisplayMode', JSON.stringify(this.displayMode));
+        this._updateDisplayModeButton();
+        if (!this.displayMode) {
+            // Close display window if switching off
+            if (this.displayWindow && !this.displayWindow.closed) {
+                this.displayWindow.close();
+            }
+            this.displayWindow = null;
+        } else {
+            // Open display window when switching on
+            this.openDisplayWindow();
+        }
+    }
+
+    openDisplayWindow() {
+        if (this.displayWindow && !this.displayWindow.closed) {
+            this.displayWindow.focus();
+            return;
+        }
+        this.displayWindow = window.open(
+            'display.html',
+            'innovate-display',
+            'width=1280,height=720'
+        );
+    }
+
+    _updateDisplayModeButton() {
+        const modeBtn = document.getElementById('displayModeBtn');
+        const label   = document.getElementById('displayToggleLabel');
+        if (modeBtn) {
+            if (this.displayMode) {
+                modeBtn.classList.add('display-active');
+                if (label) label.textContent = 'Display ON';
+            } else {
+                modeBtn.classList.remove('display-active');
+                if (label) label.textContent = 'Display';
+            }
+        }
+    }
+
+    _wireDisplayButtons() {
+        const modeBtn = document.getElementById('displayModeBtn');
+        if (modeBtn) {
+            modeBtn.addEventListener('click', () => this.toggleDisplayMode());
+        }
+    }
+
+    goHome() {
+        this.router.navigate('home');
+        this.view.renderHome();
+        this.setupHomePageListeners();
+        this.broadcast('idle', { page: 'Home' });
+    }
+
+    setupHomePageListeners() {
+        const homeBtn     = document.getElementById('homeBtn');
+        const cultureCard = document.getElementById('cultureCard');
+        const timelineCard = document.getElementById('timelineCard');
+        const gamesCard   = document.getElementById('gamesCard');
+
+        if (homeBtn) {
+            homeBtn.addEventListener('click', () => this.goHome());
+        }
+        if (cultureCard) {
+            cultureCard.addEventListener('click', () => this.goToCulture());
+        }
+        if (timelineCard) {
+            timelineCard.addEventListener('click', () => this.goToTimeline());
+        }
+        if (gamesCard) {
+            gamesCard.addEventListener('click', () => this.goToGames());
+        }
+    }
+
+    goToTimeline() {
+        this.router.navigate('timeline');
+        this.view.renderTimeline();
+        this.setupTimelinePageListeners();
+        this.broadcast('idle', { page: 'Timeline' });
+    }
+
+    setupTimelinePageListeners() {
+        const breadcrumbHome = document.getElementById('breadcrumbHomeTimeline');
+        if (breadcrumbHome) {
+            breadcrumbHome.addEventListener('click', () => this.goHome());
+        }
+    }
+
+    goToCulture() {
+        this.router.navigate('culture');
+        this.view.renderCulture(cultureContent);
+        this.setupCulturePageListeners();
+        this.broadcast('idle', { page: 'Culture' });
+    }
+
+    setupCulturePageListeners() {
+        const breadcrumbHome = document.getElementById('breadcrumbHome');
+        const cultureCards = document.querySelectorAll('.culture-card');
+
+        if (breadcrumbHome) {
+            breadcrumbHome.addEventListener('click', () => {
+                this.goHome();
+            });
+        }
+
+        cultureCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const cardId = card.dataset.id;
+                const content = cultureContent.find(c => c.id === cardId);
+                if (content) {
+                    this.selectedCultureId = cardId;
+                    this.view.renderCultureDetail(content);
+                    this.setupCultureDetailListeners();
+                }
+            });
+        });
+    }
+
+    setupCultureDetailListeners() {
+        const backBtn = document.getElementById('backFromDetail');
+
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                this.goToCulture();
+            });
+        }
+    }
+
+    goToGames() {
+        this.router.navigate('games');
+        this.view.renderGames();
+        this.setupGamesPageListeners();
+        this.broadcast('idle', { page: 'Choose a Game' });
+    }
+
+    setupGamesPageListeners() {
+        const quizOption = document.getElementById('quizOption');
+        const matchOption = document.getElementById('matchOption');
+        const xoOption = document.getElementById('xoOption');
+
+        if (quizOption) {
+            quizOption.addEventListener('click', () => {
+                this.startQuizGame();
+            });
+        }
+
+        if (matchOption) {
+            matchOption.addEventListener('click', () => {
+                this.startMatchGame();
+            });
+        }
+
+        if (xoOption) {
+            xoOption.addEventListener('click', () => {
+                this.showXOGameModeSelection();
+            });
+        }
+    }
+
+    showXODifficultySelection(isHardMode = false) {
+        this.view.renderXODifficultySelection(isHardMode);
+        
+        // Confirm hard button (shown only when challenge note is displayed)
+        const confirmHardBtn = document.getElementById('confirmHardBtn');
+        if (confirmHardBtn) {
+            confirmHardBtn.addEventListener('click', () => {
+                this.selectedXODifficulty = 'hard';
+                this.startXOGame();
+            });
+        }
+
+        // Easy button
+        const easyBtn = document.querySelector('#easyDiff .difficulty-btn');
+        if (easyBtn) {
+            easyBtn.addEventListener('click', () => {
+                this.selectedXODifficulty = 'easy';
+                this.startXOGame();
+            });
+        }
+
+        // Medium button
+        const mediumBtn = document.querySelector('#mediumDiff .difficulty-btn');
+        if (mediumBtn) {
+            mediumBtn.addEventListener('click', () => {
+                this.selectedXODifficulty = 'medium';
+                this.startXOGame();
+            });
+        }
+
+        // Hard button - show challenge note instead of starting immediately
+        const hardBtn = document.querySelector('#hardDiff .difficulty-btn');
+        if (hardBtn) {
+            hardBtn.addEventListener('click', () => {
+                // Show challenge note
+                this.showXODifficultySelection(true);
+            });
+        }
+
+        // Back button
+        const backBtn = document.getElementById('backFromDifficulty');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                this.showXOGameModeSelection();
+            });
+        }
+    }
+
+    showXOGameModeSelection() {
+        this.view.renderXOGameModeSelection();
+        const singleBtn = document.querySelector('#singleMode .game-mode-btn');
+        const multiBtn  = document.querySelector('#multiMode .game-mode-btn');
+        const backBtn   = document.getElementById('backFromGameMode');
+
+        if (singleBtn) {
+            singleBtn.addEventListener('click', () => {
+                this.selectedXOMultiplayer = false;
+                this.showXODifficultySelection(false);
+            });
+        }
+
+        if (multiBtn) {
+            multiBtn.addEventListener('click', () => {
+                this.selectedXOMultiplayer = true;
+                this.startXOGame();
+            });
+        }
+
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                this.goToGames();
+            });
+        }
+    }
+
+    startQuizGame() {
+        this.currentGame = new QuizGame(this.view, this.model, this);
+        this.currentGame.start();
+    }
+
+    startMatchGame() {
+        this.currentGame = new MatchGame(this.view, this.model, this);
+        this.currentGame.start();
+    }
+
+    startXOGame() {
+        this.currentGame = new XOGame(this.view, this.model, this, this.selectedXODifficulty, this.selectedXOMultiplayer || false);
+        this.currentGame.start();
+    }
+}
+
+export default Controller;

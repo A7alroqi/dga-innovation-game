@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE — Display Screen</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+
+    <!-- Header: Logo + Score (read-only) -->
+    <header class="display-header">
+        <div class="display-logo">IGNITE</div>
+        <div class="display-score-badge">
+            <span class="display-score-label">Score</span>
+            <span id="displayScore">0</span>
+        </div>
+    </header>
+
+    <!-- All game visuals render here -->
+    <main id="displayContent">
+        <!-- Populated by display.js via BroadcastChannel -->
+    </main>
+
+    <script src="js/display.js"></script>
+</body>
+</html>

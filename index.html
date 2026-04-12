@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE — Think it. Play it. Change it.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/culture.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/timeline.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-brand">
+                <div class="logo-mark"></div>
+                <h1 class="logo">IGNITE</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" id="homeBtn">Home</button>
+
+                <!-- Display mode toggle -->
+                <button class="display-toggle" id="displayModeBtn" title="Toggle extended display screen">
+                    <span class="display-toggle-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </span>
+                    <span class="display-toggle-track">
+                        <span class="display-toggle-thumb"></span>
+                    </span>
+                    <span class="display-toggle-label" id="displayToggleLabel">Display</span>
+                    <span class="display-toggle-dot" id="displayToggleDot"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app" class="main-content">
+        <!-- Content will be dynamically rendered here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 IGNITE — Think it. Play it. Change it.</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
