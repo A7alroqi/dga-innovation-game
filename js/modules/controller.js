@@ -199,9 +199,9 @@ class Controller {
 
     goToTimeline() {
         this.router.navigate('timeline');
+        this.currentDisplayScreen = 'timeline';
         this.view.renderTimeline();
         this.setupTimelinePageListeners();
-        this.currentDisplayScreen = 'timeline';
         this.broadcast('timeline', { events: timelineEvents });
     }
 
@@ -233,9 +233,9 @@ class Controller {
 
     goToCulture() {
         this.router.navigate('culture');
+        this.currentDisplayScreen = 'culture';
         this.view.renderCulture(cultureContent);
         this.setupCulturePageListeners();
-        this.currentDisplayScreen = 'culture';
         this.broadcast('culture', {
             cards: cultureContent.map(c => ({ id: c.id, title: c.title, description: c.description }))
         });

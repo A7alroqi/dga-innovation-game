@@ -8,6 +8,19 @@
     const displayContent = document.getElementById('displayContent');
     const scoreEl = document.getElementById('displayScore');
 
+    // Block all user interaction on the display window
+    function blockUserInteraction() {
+        // Block pointer, touch, and wheel events
+        ['pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','dblclick','wheel','touchstart','touchmove','touchend','contextmenu'].forEach(evt => {
+            window.addEventListener(evt, e => e.preventDefault(), { passive: false });
+        });
+        // Block keyboard events
+        window.addEventListener('keydown', e => e.preventDefault(), { passive: false });
+        window.addEventListener('keyup', e => e.preventDefault(), { passive: false });
+        window.addEventListener('keypress', e => e.preventDefault(), { passive: false });
+    }
+    blockUserInteraction();
+
     /* ── Message Routing ─────────────────────────── */
     channel.addEventListener('message', (e) => {
         const { type, data } = e.data;
