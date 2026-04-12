@@ -110,6 +110,7 @@ class Controller {
         this.displayMode = !this.displayMode;
         localStorage.setItem('innovateDisplayMode', JSON.stringify(this.displayMode));
         this._updateDisplayModeButton();
+        this._updateScrollControlsVisibility();
         if (!this.displayMode) {
             // Close display window if switching off
             if (this.displayWindow && !this.displayWindow.closed) {
@@ -155,6 +156,19 @@ class Controller {
         }
     }
 
+    _updateScrollControlsVisibility() {
+        const cultureControls = document.getElementById('cultureScrollControls');
+        const timelineControls = document.getElementById('timelineScrollControls');
+        const isScrollableScreen = ['culture', 'culture-detail', 'timeline'].includes(this.currentDisplayScreen);
+        
+        if (cultureControls) {
+            cultureControls.classList.toggle('visible', this.displayMode && isScrollableScreen && this.currentDisplayScreen.includes('culture'));
+        }
+        if (timelineControls) {
+            timelineControls.classList.toggle('visible', this.displayMode && isScrollableScreen && this.currentDisplayScreen === 'timeline');
+        }
+    }
+
     goHome() {
         this.router.navigate('home');
         this.view.renderHome();
@@ -193,9 +207,28 @@ class Controller {
 
     setupTimelinePageListeners() {
         const breadcrumbHome = document.getElementById('breadcrumbHomeTimeline');
+        const scrollUpBtn = document.getElementById('timelineScrollUp');
+        const scrollDownBtn = document.getElementById('timelineScrollDown');
+        const scrollControls = document.getElementById('timelineScrollControls');
+
         if (breadcrumbHome) {
             breadcrumbHome.addEventListener('click', () => this.goHome());
         }
+
+        if (scrollUpBtn) {
+            scrollUpBtn.addEventListener('click', () => {
+                this.broadcast('scroll-display', { direction: 'up' });
+            });
+        }
+
+        if (scrollDownBtn) {
+            scrollDownBtn.addEventListener('click', () => {
+                this.broadcast('scroll-display', { direction: 'down' });
+            });
+        }
+
+        // Show/hide scroll controls based on display mode
+        this._updateScrollControlsVisibility();
     }
 
     goToCulture() {
@@ -211,6 +244,9 @@ class Controller {
     setupCulturePageListeners() {
         const breadcrumbHome = document.getElementById('breadcrumbHome');
         const cultureCards = document.querySelectorAll('.culture-card');
+        const scrollUpBtn = document.getElementById('cultureScrollUp');
+        const scrollDownBtn = document.getElementById('cultureScrollDown');
+        const scrollControls = document.getElementById('cultureScrollControls');
 
         if (breadcrumbHome) {
             breadcrumbHome.addEventListener('click', () => {
@@ -231,6 +267,21 @@ class Controller {
                 }
             });
         });
+
+        if (scrollUpBtn) {
+            scrollUpBtn.addEventListener('click', () => {
+                this.broadcast('scroll-display', { direction: 'up' });
+            });
+        }
+
+        if (scrollDownBtn) {
+            scrollDownBtn.addEventListener('click', () => {
+                this.broadcast('scroll-display', { direction: 'down' });
+            });
+        }
+
+        // Show/hide scroll controls based on display mode
+        this._updateScrollControlsVisibility();
     }
 
     setupCultureDetailListeners() {

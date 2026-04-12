@@ -80,6 +80,12 @@ class View {
                 </div>
 
                 <div id="cultureDetail"></div>
+
+                <!-- Display scroll controls (visible only in display mode) -->
+                <div class="culture-scroll-controls" id="cultureScrollControls">
+                    <button class="scroll-btn scroll-up" id="cultureScrollUp" title="Scroll up on display">▲</button>
+                    <button class="scroll-btn scroll-down" id="cultureScrollDown" title="Scroll down on display">▼</button>
+                </div>
             </div>
         `;
     }
@@ -551,6 +557,12 @@ class View {
                         <button class="breadcrumb-btn" id="breadcrumbHomeTimeline">الرئيسية</button>
                         <span>/ الخط الزمني الرقمي</span>
                     </div>
+                </div>
+
+                <!-- Display scroll controls (visible only in display mode) -->
+                <div class="timeline-scroll-controls" id="timelineScrollControls">
+                    <button class="scroll-btn scroll-up" id="timelineScrollUp" title="Scroll up on display">▲</button>
+                    <button class="scroll-btn scroll-down" id="timelineScrollDown" title="Scroll down on display">▼</button>
                 </div>
 
                 <div class="timeline-track">

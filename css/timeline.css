@@ -170,6 +170,57 @@
     background: linear-gradient(135deg, #00a651, #00d4cc);
     box-shadow: 0 0 0 3px rgba(0,166,81,0.25), 0 0 14px rgba(0,166,81,0.35);
 }
+
+/* ══════════════════════════════════════════════
+   Display Mode Scroll Controls
+═════════════════════════════════════════════════ */
+.timeline-scroll-controls {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.timeline-scroll-controls.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #00b4cc;
+    background: rgba(0, 31, 71, 0.85);
+    color: #00b4cc;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-btn:hover {
+    background: rgba(0, 180, 204, 0.2);
+    border-color: #6b3ba0;
+    color: #6b3ba0;
+    transform: scale(1.1);
+    box-shadow: 0 0 16px rgba(0, 180, 204, 0.4);
+}
+
+.scroll-btn:active {
+    transform: scale(0.95);
+}
 .tl-item:last-child .tl-tag {
     background: rgba(0,166,81,0.15);
     border-color: rgba(0,166,81,0.38);
