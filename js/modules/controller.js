@@ -1,6 +1,7 @@
 // Controller - Application Logic and Coordination
 
 import cultureContent from '../data/culture.js';
+import timelineEvents from '../data/timelineEvents.js';
 import View from './view.js';
 import Model from './model.js';
 import Router from './router.js';
@@ -125,7 +126,7 @@ class Controller {
         this.router.navigate('timeline');
         this.view.renderTimeline();
         this.setupTimelinePageListeners();
-        this.broadcast('idle', { page: 'Timeline' });
+        this.broadcast('timeline', { events: timelineEvents });
     }
 
     setupTimelinePageListeners() {
@@ -139,7 +140,9 @@ class Controller {
         this.router.navigate('culture');
         this.view.renderCulture(cultureContent);
         this.setupCulturePageListeners();
-        this.broadcast('idle', { page: 'Culture' });
+        this.broadcast('culture', {
+            cards: cultureContent.map(c => ({ id: c.id, title: c.title, description: c.description }))
+        });
     }
 
     setupCulturePageListeners() {
@@ -160,6 +163,7 @@ class Controller {
                     this.selectedCultureId = cardId;
                     this.view.renderCultureDetail(content);
                     this.setupCultureDetailListeners();
+                    this.broadcast('culture-detail', { content });
                 }
             });
         });

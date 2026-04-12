@@ -23,6 +23,9 @@
             case 'results':       renderResults(data);        break;
             case 'score':         updateScore(data);          break;
             case 'ping':          channel.postMessage({ type: 'pong' }); break;
+            case 'culture':        renderCultureDisplay(data);       break;
+            case 'culture-detail': renderCultureDetailDisplay(data); break;
+            case 'timeline':       renderTimelineDisplay(data);      break;
         }
     });
 
@@ -208,6 +211,67 @@
                 <div class="dr-score">${score}<span class="dr-total">/${totalPoints}</span></div>
                 <div class="dr-pct">${pct}%</div>
                 <div class="dr-message">${message}</div>
+            </div>
+        `;
+    }
+
+    /* ── CULTURE OVERVIEW SCREEN ─────────────────────── */
+    function renderCultureDisplay({ cards = [] }) {
+        displayContent.innerHTML = `
+            <div class="display-culture" dir="rtl">
+                <div class="dc-header">
+                    <div class="dc-title">ثقافة الابتكار الحكومي</div>
+                    <div class="dc-subtitle">اختر موضوعاً للاستكشاف</div>
+                </div>
+                <div class="dc-grid">
+                    ${cards.map((c, i) => `
+                        <div class="dc-card" style="animation-delay:${i * 0.08}s">
+                            <div class="dc-card-index">${String(i + 1).padStart(2, '0')}</div>
+                            <div class="dc-card-title">${c.title}</div>
+                            <div class="dc-card-desc">${c.description}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    /* ── CULTURE DETAIL SCREEN ────────────────────────── */
+    function renderCultureDetailDisplay({ content }) {
+        if (!content) return;
+        const fc = content.fullContent || {};
+        const listItems = (arr) => arr ? arr.map(x => `<li>${x}</li>`).join('') : '';
+        displayContent.innerHTML = `
+            <div class="display-culture-detail" dir="rtl">
+                <div class="dcd-title">${content.title}</div>
+                ${fc.definition ? `<div class="dcd-section"><div class="dcd-label">التعريف</div><p class="dcd-text">${fc.definition}</p></div>` : ''}
+                ${fc.characteristics?.length ? `<div class="dcd-section"><div class="dcd-label">الخصائص</div><ul class="dcd-list">${listItems(fc.characteristics)}</ul></div>` : ''}
+                ${fc.importance ? `<div class="dcd-section"><div class="dcd-label">الأهمية</div><p class="dcd-text">${fc.importance}</p></div>` : ''}
+                ${content.example ? `<div class="dcd-example"><span class="dcd-example-label">مثال</span> ${content.example}</div>` : ''}
+            </div>
+        `;
+    }
+
+    /* ── TIMELINE SCREEN ──────────────────────────────── */
+    function renderTimelineDisplay({ events = [] }) {
+        displayContent.innerHTML = `
+            <div class="display-timeline" dir="rtl">
+                <div class="dtl-header">
+                    <div class="dtl-title">الخط الزمني الرقمي للمملكة</div>
+                    <div class="dtl-subtitle">من 1926 إلى هيئة الحكومة الرقمية</div>
+                </div>
+                <div class="dtl-track">
+                    ${events.map((ev, i) => `
+                        <div class="dtl-item" style="animation-delay:${i * 0.06}s">
+                            <div class="dtl-dot"></div>
+                            <div class="dtl-card">
+                                <span class="dtl-tag">${ev.tag}</span>
+                                <div class="dtl-year">${ev.year}</div>
+                                <div class="dtl-title-text">${ev.title}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
             </div>
         `;
     }
