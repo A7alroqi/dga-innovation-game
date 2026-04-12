@@ -159,13 +159,12 @@ class Controller {
     _updateScrollControlsVisibility() {
         const cultureControls = document.getElementById('cultureScrollControls');
         const timelineControls = document.getElementById('timelineScrollControls');
-        const isScrollableScreen = ['culture', 'culture-detail', 'timeline'].includes(this.currentDisplayScreen);
-        
+
         if (cultureControls) {
-            cultureControls.classList.toggle('visible', this.displayMode && isScrollableScreen && this.currentDisplayScreen.includes('culture'));
+            cultureControls.classList.remove('visible');
         }
         if (timelineControls) {
-            timelineControls.classList.toggle('visible', this.displayMode && isScrollableScreen && this.currentDisplayScreen === 'timeline');
+            timelineControls.classList.remove('visible');
         }
     }
 

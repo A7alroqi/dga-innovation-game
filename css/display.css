@@ -516,6 +516,7 @@ html, body {
     color: rgba(255, 255, 255, 0.55);
     line-height: 1.4;
     display: -webkit-box;
+    line-clamp: 3;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
@@ -662,6 +663,113 @@ html, body {
 .dtl-scroll::-webkit-scrollbar-track { background: transparent; }
 .dtl-scroll::-webkit-scrollbar-thumb { background: var(--display-primary); border-radius: 4px; }
 
+.dtl-track {
+    position: relative;
+    padding: 0.75rem 0 2rem;
+}
+
+.dtl-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg,
+        rgba(107,59,160,0) 0%,
+        rgba(107,59,160,0.7) 10%,
+        rgba(0,180,204,0.7) 55%,
+        rgba(0,166,81,0.5) 90%,
+        rgba(0,166,81,0) 100%);
+}
+
+.dtl-item {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeInUp 0.55s ease forwards;
+}
+
+.dtl-left {
+    flex-direction: row;
+}
+
+.dtl-right {
+    flex-direction: row-reverse;
+}
+
+.dtl-card {
+    width: calc(50% - 2.25rem);
+    background: rgba(0, 31, 71, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.dtl-tag {
+    display: inline-block;
+    margin-bottom: 0.7rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(107,59,160,0.45);
+    background: rgba(107,59,160,0.2);
+    color: #c084fc;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.dtl-year {
+    margin-bottom: 0.45rem;
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--display-primary), var(--display-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dtl-card-title {
+    margin-bottom: 0.65rem;
+    color: var(--display-text);
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.dtl-body {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.9rem;
+    line-height: 1.85;
+}
+
+.dtl-dot {
+    position: absolute;
+    top: 1.45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--display-bg);
+    background: linear-gradient(135deg, var(--display-secondary), var(--display-primary));
+    box-shadow: 0 0 0 3px rgba(0,180,204,0.22), 0 0 14px rgba(0,180,204,0.28);
+    z-index: 1;
+}
+
+.dtl-item:last-child .dtl-dot {
+    background: linear-gradient(135deg, var(--display-success), #00d4cc);
+    box-shadow: 0 0 0 3px rgba(0,166,81,0.24), 0 0 14px rgba(0,166,81,0.32);
+}
+
 /* scroll hint bar */
 .dtl-scroll-hint {
     flex-shrink: 0;
@@ -741,6 +849,11 @@ html, body {
     to   { opacity: 1; }
 }
 
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 /* Block all pointer/touch/keyboard interaction on display window */
 html, body, #displayContent, main, .display-timeline, .display-culture, .display-culture-detail {
     pointer-events: none !important;
@@ -753,12 +866,33 @@ html, body, #displayContent, main, .display-timeline, .display-culture, .display
     display: none !important;
 }
 
-/* ── Timeline items visibility on display ─────── */
-.display-timeline .tl-item {
-    opacity: 1 !important;
-}
-
 /* Allow programmatic scroll on scrollable containers */
 .dtl-scroll, .dc-grid, .dcd-body {
     pointer-events: auto !important;
+}
+
+@media (max-width: 900px) {
+    .dtl-scroll {
+        padding: 1rem 1.5rem 2rem;
+    }
+
+    .dtl-track::before {
+        left: 18px;
+        transform: none;
+    }
+
+    .dtl-item,
+    .dtl-right {
+        flex-direction: column;
+    }
+
+    .dtl-card {
+        width: calc(100% - 3rem);
+        margin-left: 3rem;
+    }
+
+    .dtl-dot {
+        left: 18px;
+        transform: none;
+    }
 }

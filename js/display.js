@@ -293,16 +293,16 @@
                     <div class="dtl-subtitle">من أولى البنى التحتية للاتصالات عام 1926 إلى هيئة الحكومة الرقمية</div>
                 </div>
                 <div class="dtl-scroll" id="dtlScroll">
-                    <div class="timeline-track">
+                    <div class="dtl-track">
                         ${events.map((ev, i) => `
-                            <div class="tl-item ${i % 2 === 0 ? 'tl-left' : 'tl-right'}" style="animation-delay:${i * 0.06}s">
-                                <div class="tl-card">
-                                    <span class="tl-tag">${ev.tag}</span>
-                                    <div class="tl-year">${ev.year}</div>
-                                    <h3 class="tl-title">${ev.title}</h3>
-                                    <p class="tl-body">${ev.body}</p>
+                            <div class="dtl-item ${i % 2 === 0 ? 'dtl-left' : 'dtl-right'}" style="animation-delay:${i * 0.06}s">
+                                <div class="dtl-card">
+                                    <span class="dtl-tag">${ev.tag}</span>
+                                    <div class="dtl-year">${ev.year}</div>
+                                    <h3 class="dtl-card-title">${ev.title}</h3>
+                                    <p class="dtl-body">${ev.body}</p>
                                 </div>
-                                <div class="tl-dot"></div>
+                                <div class="dtl-dot"></div>
                             </div>
                         `).join('')}
                     </div>
