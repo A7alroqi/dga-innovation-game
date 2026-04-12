@@ -126,6 +126,7 @@ class Controller {
     openDisplayWindow() {
         if (this.displayWindow && !this.displayWindow.closed) {
             this.displayWindow.focus();
+            this._syncDisplayState();
             return;
         }
         this.displayWindow = window.open(
@@ -133,6 +134,42 @@ class Controller {
             'innovate-display',
             'width=1280,height=720'
         );
+
+        // The popup can miss the first BroadcastChannel message while loading.
+        // Re-sync the active screen a few times after opening so timeline data arrives.
+        [250, 600, 1200].forEach((delay) => {
+            window.setTimeout(() => {
+                if (this.displayMode && this.displayWindow && !this.displayWindow.closed) {
+                    this._syncDisplayState();
+                }
+            }, delay);
+        });
+    }
+
+    _syncDisplayState() {
+        this.broadcastScore();
+
+        if (this.currentDisplayScreen === 'timeline') {
+            this.broadcast('timeline', { events: timelineEvents });
+            return;
+        }
+
+        if (this.currentDisplayScreen === 'culture') {
+            this.broadcast('culture', {
+                cards: cultureContent.map(c => ({ id: c.id, title: c.title, description: c.description }))
+            });
+            return;
+        }
+
+        if (this.currentDisplayScreen === 'culture-detail') {
+            const selectedContent = cultureContent.find(c => c.id === this.selectedCultureId);
+            if (selectedContent) {
+                this.broadcast('culture-detail', { content: selectedContent });
+                return;
+            }
+        }
+
+        this.broadcast('idle', { page: 'Home' });
     }
 
     _updateDisplayModeButton() {
