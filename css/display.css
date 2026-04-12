@@ -747,6 +747,17 @@ html, body, #displayContent, main, .display-timeline, .display-culture, .display
     user-select: none !important;
 }
 
+/* ── Hide scroll controls on display screens ───── */
+.timeline-scroll-controls,
+.culture-scroll-controls {
+    display: none !important;
+}
+
+/* ── Timeline items visibility on display ─────── */
+.display-timeline .tl-item {
+    opacity: 1 !important;
+}
+
 /* Allow programmatic scroll on scrollable containers */
 .dtl-scroll, .dc-grid, .dcd-body {
     pointer-events: auto !important;
