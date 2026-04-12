@@ -23,19 +23,65 @@ class Controller {
         this.displayWindow = null;
         this.displayChannel = displayChannel;
         this.currentDisplayScreen = null;
+        this.touchStartY = null;
+        this.lastDisplayScrollAt = 0;
+
+        const canProxyDisplayScroll = () => {
+            return this.displayMode && ['timeline', 'culture', 'culture-detail'].includes(this.currentDisplayScreen);
+        };
+
+        const proxyDisplayScroll = (direction) => {
+            const now = Date.now();
+            // Small throttle to keep swipe/wheel smooth and avoid flooding messages.
+            if (now - this.lastDisplayScrollAt < 100) return;
+            this.lastDisplayScrollAt = now;
+            this.broadcast('scroll-display', { direction });
+        };
+
         // Arrow key scroll control for display window
         // capture: true — fires BEFORE scroll reaches any main-page element,
         // so preventDefault() stops the main page from scrolling.
         document.addEventListener('keydown', (e) => {
-            if (!this.displayMode || !this.currentDisplayScreen) return;
+            if (!canProxyDisplayScroll()) return;
             const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'];
             if (!scrollKeys.includes(e.key)) return;
             e.preventDefault();
             e.stopPropagation();
-            this.broadcast('scroll-display', {
-                direction: (e.key === 'ArrowDown' || e.key === 'PageDown') ? 'down' : 'up'
-            });
+            proxyDisplayScroll((e.key === 'ArrowDown' || e.key === 'PageDown') ? 'down' : 'up');
         }, { capture: true });
+
+        // Mouse wheel / touchpad scroll from main screen controls extended screen.
+        document.addEventListener('wheel', (e) => {
+            if (!canProxyDisplayScroll()) return;
+            if (Math.abs(e.deltaY) < 6) return;
+            e.preventDefault();
+            e.stopPropagation();
+            proxyDisplayScroll(e.deltaY > 0 ? 'down' : 'up');
+        }, { capture: true, passive: false });
+
+        // Touch swipe on main screen controls extended screen.
+        document.addEventListener('touchstart', (e) => {
+            if (!canProxyDisplayScroll()) return;
+            if (!e.touches || !e.touches.length) return;
+            this.touchStartY = e.touches[0].clientY;
+        }, { capture: true, passive: false });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!canProxyDisplayScroll()) return;
+            if (this.touchStartY == null || !e.touches || !e.touches.length) return;
+            const currentY = e.touches[0].clientY;
+            const delta = this.touchStartY - currentY;
+            if (Math.abs(delta) < 20) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            proxyDisplayScroll(delta > 0 ? 'down' : 'up');
+            this.touchStartY = currentY;
+        }, { capture: true, passive: false });
+
+        document.addEventListener('touchend', () => {
+            this.touchStartY = null;
+        }, { capture: true, passive: false });
     }
 
     init() {
