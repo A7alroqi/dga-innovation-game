@@ -301,12 +301,12 @@ class View {
     // Quiz Game
     renderQuiz(question, currentQuestion, totalQuestions) {
         this.app.innerHTML = `
-            <div class="game-container fade-in">
+            <div class="game-container fade-in quiz-rtl" dir="rtl">
                 <div class="game-header">
                     <h2 class="game-title-main">Quiz Game</h2>
                     <div class="game-info">
                         <div class="info-item">
-                            <span class="info-label">Question</span>
+                            <span class="info-label">السؤال</span>
                             <span class="info-value">${currentQuestion}/${totalQuestions}</span>
                         </div>
                     </div>
@@ -317,7 +317,7 @@ class View {
                 </div>
 
                 <div class="quiz-container">
-                    <p class="question-number">Question ${currentQuestion} of ${totalQuestions}</p>
+                    <p class="question-number">السؤال ${currentQuestion} من ${totalQuestions}</p>
                     <h3 class="question-text">${question.question}</h3>
 
                     <div class="answers-grid" id="answersGrid">

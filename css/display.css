@@ -202,6 +202,15 @@ html, body {
     transition: all 0.4s ease;
 }
 
+.display-quiz[dir="rtl"] .dq-option {
+    direction: rtl;
+    text-align: right;
+}
+
+.display-quiz[dir="rtl"] .dq-option-letter {
+    order: 2;
+}
+
 .dq-option-letter {
     width: 38px;
     height: 38px;

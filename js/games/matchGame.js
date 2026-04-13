@@ -7,14 +7,28 @@ class MatchGame {
         this.view = view;
         this.model = model;
         this.controller = controller;
-        this.matchData = matchTerms;
+        this.matchData = [];
         this.selectedTerm = null;
         this.matchedPairs = new Set();
         this.score = 0;
         this.startTime = null;
     }
 
+    _shuffle(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    _pickRandomMatchData(count = 8) {
+        return this._shuffle(matchTerms).slice(0, Math.min(count, matchTerms.length));
+    }
+
     start() {
+        this.matchData = this._pickRandomMatchData(8);
         this.selectedTerm = null;
         this.matchedPairs = new Set();
         this.score = 0;

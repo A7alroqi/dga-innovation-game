@@ -388,6 +388,20 @@
 .question-number { color: rgba(255,255,255,0.32); font-size: 0.8rem; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.6px; }
 .question-text   { font-size: 1.28rem; font-weight: 600; color: #ffffff; margin-bottom: 1.75rem; line-height: 1.68; }
 
+.quiz-rtl .game-header,
+.quiz-rtl .quiz-container,
+.quiz-rtl .question-number,
+.quiz-rtl .question-text,
+.quiz-rtl .answer-btn {
+    direction: rtl;
+    text-align: right;
+}
+
+.quiz-rtl .question-number {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
 .answers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

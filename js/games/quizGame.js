@@ -7,13 +7,27 @@ class QuizGame {
         this.view = view;
         this.model = model;
         this.controller = controller;
-        this.questions = quizQuestions.sort(() => Math.random() - 0.5).slice(0, 10);
+        this.questions = [];
         this.currentQuestionIndex = 0;
         this.score = 0;
         this.answered = false;
     }
 
+    _shuffle(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    _pickRandomQuestions(count = 10) {
+        return this._shuffle(quizQuestions).slice(0, Math.min(count, quizQuestions.length));
+    }
+
     start() {
+        this.questions = this._pickRandomQuestions(10);
         this.currentQuestionIndex = 0;
         this.score = 0;
         this.answered = false;

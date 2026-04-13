@@ -80,11 +80,11 @@
         const progress = Math.round((currentQuestion / totalQuestions) * 100);
         const letters = ['A', 'B', 'C', 'D'];
         displayContent.innerHTML = `
-            <div class="display-quiz">
+            <div class="display-quiz" dir="rtl">
                 <div class="dq-progress-bar">
                     <div class="dq-progress-fill" style="width: ${progress}%"></div>
                 </div>
-                <div class="dq-number">Question ${currentQuestion} of ${totalQuestions}</div>
+                <div class="dq-number">السؤال ${currentQuestion} من ${totalQuestions}</div>
                 <h2 class="dq-question">${question.question}</h2>
                 <div class="dq-options">
                     ${question.options.map((opt, i) => `
