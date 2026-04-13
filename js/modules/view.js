@@ -53,7 +53,7 @@ class View {
     // Culture Section
     renderCulture(cultureContent) {
         this.app.innerHTML = `
-            <div class="culture-container fade-in">
+            <div class="culture-container fade-in" dir="rtl">
                 <div class="culture-header">
                     <h2 class="culture-title">ثقافة الابتكار</h2>
                     <div class="culture-breadcrumb">
