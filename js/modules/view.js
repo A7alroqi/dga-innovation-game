@@ -14,6 +14,15 @@ class View {
         this.app.innerHTML = `
             <div class="home-container fade-in">
                 <div class="home-header">
+                    <div class="hero-centerpiece" aria-hidden="true">
+                        <div class="center-orb"></div>
+                        <div class="center-ring ring-a"></div>
+                        <div class="center-ring ring-b"></div>
+                        <div class="center-ring ring-c"></div>
+                        <span class="center-node node-1"></span>
+                        <span class="center-node node-2"></span>
+                        <span class="center-node node-3"></span>
+                    </div>
                     <h2 class="home-title">IGNITE</h2>
                     <p class="home-subtitle">Think it. Play it. Change it.</p>
                     <p class="home-description">
