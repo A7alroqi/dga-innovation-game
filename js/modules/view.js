@@ -17,7 +17,7 @@ class View {
                     <h2 class="home-title">IGNITE</h2>
                     <p class="home-subtitle">Think it. Play it. Change it.</p>
                     <p class="home-description">
-                        استكشف عالم الابتكار الحكومي، تعمّق في مفاهيمه ومنهجياته، واختبر معلوماتك عبر ألعاب تفاعلية ممتعة.
+                        استكشف عالم الابتكار الحكومي، وتعرّف على مفاهيمه ومنهجياته، واختبر معرفتك من خلال تجارب تفاعلية ممتعة.
                     </p>
                 </div>
 
@@ -175,39 +175,39 @@ class View {
         this.app.innerHTML = `
             <div class="games-container fade-in">
                 <div class="games-header">
-                    <h2 class="games-title">Play & Learn</h2>
-                    <p class="games-subtitle">Test your knowledge with interactive games</p>
+                    <h2 class="games-title">العب وتعلّم</h2>
+                    <p class="games-subtitle">اختبر معرفتك من خلال ألعاب تفاعلية ممتعة</p>
                 </div>
 
                 <div class="game-menu">
                     <div class="game-option" id="quizOption">
                         <div class="game-icon">❓</div>
-                        <h3 class="game-title">Quiz Game</h3>
+                        <h3 class="game-title">لعبة الأسئلة</h3>
                         <p class="game-description">
-                            Answer multiple-choice questions about innovation
-                            and earn points for each correct answer.
+                            اختبر معرفتك من خلال أسئلة متعددة الخيارات حول الابتكار،
+                            واحصل على نقاط مقابل كل إجابة صحيحة.
                         </p>
-                        <button class="game-option-btn">Start Quiz</button>
+                        <button class="game-option-btn">ابدأ اللعبة</button>
                     </div>
 
                     <div class="game-option" id="matchOption">
                         <div class="game-icon">🔗</div>
-                        <h3 class="game-title">Match Game</h3>
+                        <h3 class="game-title">لعبة المطابقة</h3>
                         <p class="game-description">
-                            Match innovation terms with their correct definitions.
-                            Test your understanding of key concepts.
+                            طابق بين مفاهيم الابتكار وتعريفاتها الصحيحة،
+                            وقيّم فهمك لأهم المصطلحات.
                         </p>
-                        <button class="game-option-btn">Play Match</button>
+                        <button class="game-option-btn">ابدأ المطابقة</button>
                     </div>
 
                     <div class="game-option" id="xoOption">
                         <div class="game-icon">⭕</div>
-                        <h3 class="game-title">XO Game</h3>
+                        <h3 class="game-title">لعبة XO</h3>
                         <p class="game-description">
-                            Play Tic Tac Toe with a twist! Answer innovation questions
-                            to claim cells and win the game.
+                            العب لعبة XO بطريقة مبتكرة! أجب عن الأسئلة
+                            لتسيطر على الخانات وتحقق الفوز.
                         </p>
-                        <button class="game-option-btn">Play XO</button>
+                        <button class="game-option-btn">ابدأ XO</button>
                     </div>
                 </div>
             </div>
