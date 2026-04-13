@@ -219,30 +219,30 @@ class View {
         this.app.innerHTML = `
             <div class="game-container fade-in">
                 <div class="game-mode-selection">
-                    <h2 class="game-title-main">Choose Game Mode</h2>
+                    <h2 class="game-title-main">اختر نمط اللعب</h2>
                     <p class="game-mode-description">
-                        Select how you want to play
+                        اختر الطريقة التي تود اللعب بها
                     </p>
 
                     <div class="game-mode-options">
                         <div class="game-mode-card" id="singleMode">
                             <div class="game-mode-icon">👤</div>
-                            <h3 class="game-mode-title">Single Player</h3>
-                            <p class="game-mode-text">Play against AI</p>
-                            <p class="game-mode-info">Challenge yourself</p>
-                            <button class="game-mode-btn game-mode-btn-single">Play</button>
+                            <h3 class="game-mode-title">لاعب واحد</h3>
+                            <p class="game-mode-text">العب ضد الذكاء الاصطناعي</p>
+                            <p class="game-mode-info">اختبر مهاراتك</p>
+                            <button class="game-mode-btn game-mode-btn-single">ابدأ اللعب</button>
                         </div>
 
                         <div class="game-mode-card" id="multiMode">
                             <div class="game-mode-icon">👥</div>
-                            <h3 class="game-mode-title">Multiplayer</h3>
-                            <p class="game-mode-text">لاعبان على نفس الجهاز</p>
-                            <p class="game-mode-info">تنافس مض صديقك</p>
-                            <button class="game-mode-btn game-mode-btn-single">Play</button>
+                            <h3 class="game-mode-title">لاعبان</h3>
+                            <p class="game-mode-text">العب مع صديق على نفس الجهاز</p>
+                            <p class="game-mode-info">تنافس ضد صديقك</p>
+                            <button class="game-mode-btn game-mode-btn-single">ابدأ اللعب</button>
                         </div>
                     </div>
 
-                    <button class="back-game-btn" id="backFromGameMode">Back</button>
+                    <button class="back-game-btn" id="backFromGameMode">رجوع</button>
                 </div>
             </div>
         `;
@@ -253,46 +253,46 @@ class View {
         this.app.innerHTML = `
             <div class="game-container fade-in">
                 <div class="difficulty-selection">
-                    <h2 class="game-title-main">Choose Difficulty</h2>
+                    <h2 class="game-title-main">اختر مستوى الصعوبة</h2>
                     <p class="difficulty-description">
-                        Select your challenge level. Higher difficulty uses advanced AI strategy!
+                        اختر مستوى التحدي المناسب لك. كلما زادت الصعوبة، أصبح الذكاء الاصطناعي أكثر احترافية!
                     </p>
 
                     ${showChallenge ? `
                         <div class="challenge-note">
-                            <strong>⚡ Hard Difficulty Challenge!</strong>
-                            <p>Think you're smart enough? The AI will play perfectly. Only a Draw or your victory is possible if you play the best moves. Are you ready? 🎯</p>
-                            <button class="challenge-start-btn" id="confirmHardBtn">Accept Challenge & Play</button>
+                            <strong>⚡ تحدي الصعوبة العالية!</strong>
+                            <p>هل تعتقد أنك قادر على الفوز؟ الذكاء الاصطناعي سيلعب بأفضل استراتيجية ممكنة. الفوز أو التعادل فقط لمن يتخذ القرارات الصحيحة. هل أنت مستعد؟ 🎯</p>
+                            <button class="challenge-start-btn" id="confirmHardBtn">ابدأ التحدي</button>
                         </div>
                     ` : ''}
 
                     <div class="difficulty-options">
                         <div class="difficulty-card" id="easyDiff">
                             <div class="difficulty-icon">🤓</div>
-                            <h3 class="difficulty-title">Easy</h3>
-                            <p class="difficulty-text">AI thinks 1 move ahead</p>
-                            <p class="difficulty-info">Best for learning</p>
-                            <button class="difficulty-btn difficulty-btn-easy">Select</button>
+                            <h3 class="difficulty-title">سهل</h3>
+                            <p class="difficulty-text">الذكاء الاصطناعي يتوقع حركة واحدة فقط</p>
+                            <p class="difficulty-info">مناسب للتعلّم</p>
+                            <button class="difficulty-btn difficulty-btn-easy">اختيار</button>
                         </div>
 
                         <div class="difficulty-card selected" id="mediumDiff">
                             <div class="difficulty-icon">🧠</div>
-                            <h3 class="difficulty-title">Medium</h3>
-                            <p class="difficulty-text">AI thinks 3 moves ahead</p>
-                            <p class="difficulty-info">Recommended</p>
-                            <button class="difficulty-btn difficulty-btn-medium">Select</button>
+                            <h3 class="difficulty-title">متوسط</h3>
+                            <p class="difficulty-text">الذكاء الاصطناعي يتوقع 3 حركات مسبقاً</p>
+                            <p class="difficulty-info">موصى به</p>
+                            <button class="difficulty-btn difficulty-btn-medium">اختيار</button>
                         </div>
 
                         <div class="difficulty-card" id="hardDiff">
                             <div class="difficulty-icon">🤖</div>
-                            <h3 class="difficulty-title">Hard</h3>
-                            <p class="difficulty-text">AI thinks all moves ahead</p>
-                            <p class="difficulty-info">Nearly impossible</p>
-                            <button class="difficulty-btn difficulty-btn-hard">Select</button>
+                            <h3 class="difficulty-title">صعب</h3>
+                            <p class="difficulty-text">الذكاء الاصطناعي يتوقع جميع الاحتمالات</p>
+                            <p class="difficulty-info">شبه مستحيل</p>
+                            <button class="difficulty-btn difficulty-btn-hard">اختيار</button>
                         </div>
                     </div>
 
-                    <button class="back-game-btn" id="backFromDifficulty">Back</button>
+                    <button class="back-game-btn" id="backFromDifficulty">رجوع</button>
                 </div>
             </div>
         `;
