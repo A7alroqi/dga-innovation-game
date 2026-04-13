@@ -337,8 +337,8 @@ class View {
     }
 
     // Match Game
-    renderMatchGame(matchData) {
-        const shuffledDefinitions = [...matchData].sort(() => Math.random() - 0.5);
+    renderMatchGame(matchData, shuffledDefinitions = null) {
+        const definitions = shuffledDefinitions || [...matchData].sort(() => Math.random() - 0.5);
         
         this.app.innerHTML = `
             <div class="game-container fade-in">
@@ -367,7 +367,7 @@ class View {
                     <div class="match-column">
                         <div class="match-column-title">Definitions</div>
                         <div id="definitionsColumn">
-                            ${shuffledDefinitions.map(item => `
+                            ${definitions.map(item => `
                                 <div class="match-item" data-id="${item.id}">
                                     ${item.definition}
                                 </div>

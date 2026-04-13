@@ -8,6 +8,7 @@ class MatchGame {
         this.model = model;
         this.controller = controller;
         this.matchData = [];
+        this.shuffledDefinitions = [];
         this.selectedTerm = null;
         this.matchedPairs = new Set();
         this.score = 0;
@@ -29,6 +30,7 @@ class MatchGame {
 
     start() {
         this.matchData = this._pickRandomMatchData(8);
+        this.shuffledDefinitions = this._shuffle(this.matchData);
         this.selectedTerm = null;
         this.matchedPairs = new Set();
         this.score = 0;
@@ -37,7 +39,7 @@ class MatchGame {
     }
 
     showGame() {
-        this.view.renderMatchGame(this.matchData);
+        this.view.renderMatchGame(this.matchData, this.shuffledDefinitions);
         this.attachListeners();
         // Broadcast initial match state to display window
         this.controller.broadcast('match', this._buildMatchBroadcast());
@@ -45,9 +47,13 @@ class MatchGame {
 
     // Build the serializable match state for broadcasting
     _buildMatchBroadcast() {
+        const definitionsSource = this.shuffledDefinitions.length
+            ? this.shuffledDefinitions
+            : this.matchData;
+
         return {
             terms: this.matchData.map(({ id, term }) => ({ id, term })),
-            definitions: this.matchData.map(({ id, definition }) => ({ id, definition })),
+            definitions: definitionsSource.map(({ id, definition }) => ({ id, definition })),
             matchedIds: [...this.matchedPairs], // one entry per matched pair id
             selectedTermId: this.selectedTerm
         };
