@@ -7,36 +7,6 @@
     width: 100%;
     max-width: 960px;
     position: relative;
-    isolation: isolate;
-}
-
-/* Ambient mesh glow */
-.home-container::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 18% 24%, rgba(0,180,204,0.15) 0%, transparent 52%),
-        radial-gradient(ellipse at 82% 14%, rgba(107,59,160,0.2) 0%, transparent 58%),
-        radial-gradient(ellipse at 50% 88%, rgba(0,180,204,0.08) 0%, transparent 56%);
-    pointer-events: none;
-    z-index: -2;
-    animation: bgDrift 18s ease-in-out infinite;
-}
-
-/* Tech-grid layer */
-.home-container::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(0,180,204,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(107,59,160,0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 90%);
-    opacity: 0.28;
-    pointer-events: none;
-    z-index: -1;
 }
 
 /* ══════════════════════════════════════════════
@@ -361,11 +331,6 @@
 @keyframes btnSweep {
     from { left: -130%; }
     to { left: 140%; }
-}
-
-@keyframes bgDrift {
-    0%,100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -10px, 0); }
 }
 
 @keyframes spinCW {
