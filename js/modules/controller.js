@@ -9,6 +9,7 @@ import QuizGame from '../games/quizGame.js';
 import MatchGame from '../games/matchGame.js';
 import XOGame from '../games/xoGame.js';
 import { displayChannel } from './displayChannel.js';
+import particles from '../bgParticles.js';
 
 class Controller {
     constructor() {
@@ -205,36 +206,72 @@ class Controller {
         }
     }
 
+    _setScreenVisualMood(screen) {
+        document.body.dataset.screen = screen;
+        particles.setTheme(screen);
+    }
+
+    _setHomeTheme(themeClass = '') {
+        const homeContainer = document.querySelector('.home-container');
+        if (!homeContainer) return;
+        homeContainer.classList.remove('theme-culture', 'theme-timeline', 'theme-games');
+        if (themeClass) homeContainer.classList.add(themeClass);
+        // Update particle colour palette
+        const map = { 'theme-culture': 'culture', 'theme-timeline': 'timeline', 'theme-games': 'games' };
+        particles.setTheme(map[themeClass] || 'home');
+    }
+
     goHome() {
         this.router.navigate('home');
         this.view.renderHome();
+        this._setScreenVisualMood('home');
         this.setupHomePageListeners();
         this.currentDisplayScreen = null;
         this.broadcast('idle', { page: 'Home' });
     }
 
     setupHomePageListeners() {
-        const homeBtn     = document.getElementById('homeBtn');
+        const homeBtn = document.getElementById('homeBtn');
         const cultureCard = document.getElementById('cultureCard');
         const timelineCard = document.getElementById('timelineCard');
-        const gamesCard   = document.getElementById('gamesCard');
+        const gamesCard = document.getElementById('gamesCard');
 
         if (homeBtn) {
             homeBtn.addEventListener('click', () => this.goHome());
         }
-        if (cultureCard) {
-            cultureCard.addEventListener('click', () => this.goToCulture());
-        }
-        if (timelineCard) {
-            timelineCard.addEventListener('click', () => this.goToTimeline());
-        }
-        if (gamesCard) {
-            gamesCard.addEventListener('click', () => this.goToGames());
-        }
+
+        const themeBindings = [
+            { card: cultureCard, theme: 'theme-culture', action: () => this.goToCulture() },
+            { card: timelineCard, theme: 'theme-timeline', action: () => this.goToTimeline() },
+            { card: gamesCard, theme: 'theme-games', action: () => this.goToGames() }
+        ];
+
+        themeBindings.forEach(({ card, theme, action }) => {
+            if (!card) return;
+
+            card.addEventListener('mouseenter', () => {
+                this._setHomeTheme(theme);
+                // Gently attract particles toward the hovered card
+                const rect = card.getBoundingClientRect();
+                particles.burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            });
+            card.addEventListener('focusin', () => this._setHomeTheme(theme));
+            card.addEventListener('mouseleave', () => this._setHomeTheme());
+            card.addEventListener('focusout', () => this._setHomeTheme());
+
+            card.addEventListener('click', () => {
+                this._setHomeTheme(theme);
+                // Bigger burst on click
+                const rect = card.getBoundingClientRect();
+                particles.burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                action();
+            });
+        });
     }
 
     goToTimeline() {
         this.router.navigate('timeline');
+        this._setScreenVisualMood('timeline');
         this.currentDisplayScreen = 'timeline';
         this.view.renderTimeline();
         this.setupTimelinePageListeners();
@@ -269,6 +306,7 @@ class Controller {
 
     goToCulture() {
         this.router.navigate('culture');
+        this._setScreenVisualMood('culture');
         this.currentDisplayScreen = 'culture';
         this.view.renderCulture(cultureContent);
         this.setupCulturePageListeners();
@@ -332,6 +370,7 @@ class Controller {
 
     goToGames() {
         this.router.navigate('games');
+        this._setScreenVisualMood('games');
         this.view.renderGames();
         this.setupGamesPageListeners();
         this.broadcast('idle', { page: 'Choose a Game' });
@@ -362,6 +401,7 @@ class Controller {
     }
 
     showXODifficultySelection(isHardMode = false) {
+        this._setScreenVisualMood('xo');
         this.view.renderXODifficultySelection(isHardMode);
         
         // Confirm hard button (shown only when challenge note is displayed)
@@ -410,6 +450,7 @@ class Controller {
     }
 
     showXOGameModeSelection() {
+        this._setScreenVisualMood('xo');
         this.view.renderXOGameModeSelection();
         const singleBtn = document.querySelector('#singleMode .game-mode-btn');
         const multiBtn  = document.querySelector('#multiMode .game-mode-btn');

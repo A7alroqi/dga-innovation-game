@@ -67,12 +67,15 @@
 html { scroll-behavior: smooth; }
 
 body {
+    --bg-spot-1: rgba(107,59,160,0.22);
+    --bg-spot-2: rgba(0,180,204,0.15);
+    --bg-spot-3: rgba(0,10,30,0.9);
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #001f47;
     background-image:
-        radial-gradient(ellipse at 15% 40%, rgba(107,59,160,0.22) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 15%, rgba(0,180,204,0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 100%, rgba(0,10,30,0.9) 0%, transparent 60%);
+        radial-gradient(ellipse at 15% 40%, var(--bg-spot-1) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, var(--bg-spot-2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, var(--bg-spot-3) 0%, transparent 60%);
     background-attachment: fixed;
     color: var(--t1);
     line-height: 1.65;
@@ -81,17 +84,24 @@ body {
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-image 0.45s ease;
 }
 
-/* Subtle dot grid overlay */
-body::before {
-    content: '';
+/* Particle canvas — fixed full-screen, behind all content */
+#ig-canvas {
     position: fixed;
     inset: 0;
-    background-image: radial-gradient(circle, rgba(0,180,204,0.055) 1px, transparent 1px);
-    background-size: 40px 40px;
+    width: 100%;
+    height: 100%;
+    display: block;
     pointer-events: none;
     z-index: 0;
+}
+
+/* Main content sits above canvas */
+.main-content {
+    position: relative;
+    z-index: 1;
 }
 
 .container {
