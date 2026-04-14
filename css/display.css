@@ -502,22 +502,11 @@ html, body {
 }
 
 .dc-stats {
-    display: flex;
-    justify-content: center;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin-top: 0.85rem;
+    display: none !important;
 }
 
 .dc-stat {
-    min-width: 108px;
-    padding: 0.55rem 0.8rem;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(0, 12, 30, 0.34);
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
+    display: none !important;
 }
 
 .dc-stat-value {

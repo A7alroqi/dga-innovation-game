@@ -408,15 +408,6 @@
                         </div>
                     </div>
                     ${content.content ? `<p class="dcd-summary">${emphasizeCultureText(content.content)}</p>` : ''}
-                    ${summaryPoints.length ? `
-                        <div class="dcd-summary-points">
-                            ${summaryPoints.map((point) => `<span class="dcd-summary-point">${emphasizeCultureText(point)}</span>`).join('')}
-                        </div>
-                    ` : ''}
-                    <div class="dcd-meta">
-                        <div class="dcd-meta-pill"><strong>4</strong><span>محاور محتوى</span></div>
-                        <div class="dcd-meta-pill"><strong>7</strong><span>نقاط سريعة</span></div>
-                    </div>
                 </div>
                 <div class="dcd-body" id="dcdScroll">
                     <div class="dcd-layout">
