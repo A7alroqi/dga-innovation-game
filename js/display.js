@@ -7,13 +7,17 @@
     const channel = new BroadcastChannel('innovate-display');
     const displayContent = document.getElementById('displayContent');
     const scoreEl = document.getElementById('displayScore');
+    const SCROLL_STEP_DEFAULT = 200;
+    const SCROLL_STEP_TIMELINE = 150;
+    const SCROLL_COOLDOWN_MS = 90;
     let activeCultureId = null;
     let cultureFocusTimer = null;
+    let lastProgrammaticScrollAt = 0;
 
     // Block all user interaction on the display window
     function blockUserInteraction() {
         // Block pointer, touch, and wheel events
-        ['pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','dblclick','wheel','touchstart','touchmove','touchend','contextmenu'].forEach(evt => {
+        ['pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','dblclick','contextmenu'].forEach(evt => {
             window.addEventListener(evt, e => e.preventDefault(), { passive: false });
         });
         // Block keyboard events
@@ -95,7 +99,7 @@
             index = (index + 1) % cards.length;
             const current = cards[index];
             current.classList.add('dc-auto-focus');
-            current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            current.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
         }, 6500);
     }
 
@@ -127,7 +131,11 @@
                    document.getElementById('dcScroll')  ||
                    document.getElementById('dcdScroll');
         if (!el) return;
-        el.scrollBy({ top: direction === 'down' ? 320 : -320, behavior: 'smooth' });
+        const now = Date.now();
+        if (now - lastProgrammaticScrollAt < SCROLL_COOLDOWN_MS) return;
+        lastProgrammaticScrollAt = now;
+        const step = el.id === 'dtlScroll' ? SCROLL_STEP_TIMELINE : SCROLL_STEP_DEFAULT;
+        el.scrollBy({ top: direction === 'down' ? step : -step, behavior: 'auto' });
     }
 
     document.addEventListener('keydown', (e) => {

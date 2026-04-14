@@ -539,7 +539,7 @@ html, body {
     padding: 0 1.5rem 1rem;
     flex: 1;
     overflow-y: auto;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--display-primary) transparent;
     align-content: start;
@@ -826,7 +826,7 @@ html, body {
 .dcd-body {
     flex: 1;
     overflow-y: auto;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     padding: 0.33rem 0.88rem 0.3rem;
     scrollbar-width: thin;
     scrollbar-color: var(--display-primary) transparent;
@@ -1091,7 +1091,9 @@ html, body {
     flex: 1;
     overflow-y: auto;
     padding: 1rem 3.5rem 2rem;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    contain: layout paint;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--display-primary) transparent;
 }
@@ -1102,6 +1104,7 @@ html, body {
 .dtl-track {
     position: relative;
     padding: 0.75rem 0 2rem;
+    contain: paint;
 }
 
 .dtl-track::before {
@@ -1125,8 +1128,8 @@ html, body {
     align-items: flex-start;
     position: relative;
     margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeInUp 0.55s ease forwards;
+    opacity: 1;
+    animation: none;
 }
 
 .dtl-left {
@@ -1139,13 +1142,13 @@ html, body {
 
 .dtl-card {
     width: calc(50% - 2.25rem);
-    background: rgba(0, 31, 71, 0.58);
+    background: rgba(0, 31, 71, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 18px;
-    padding: 1.35rem 1.5rem;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .dtl-tag {
