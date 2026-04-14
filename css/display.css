@@ -784,7 +784,7 @@ html, body {
 
 .dcd-hero {
     border-bottom: 1px solid var(--display-border);
-    padding: 0.65rem 1.6rem 0.55rem;
+    padding: 0.34rem 0.88rem 0.3rem;
     flex-shrink: 0;
     position: relative;
     z-index: 1;
@@ -793,17 +793,17 @@ html, body {
 .dcd-title-row {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.5rem;
 }
 
 .dcd-topic-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    font-size: 0.98rem;
     color: #fff;
     flex-shrink: 0;
 }
@@ -814,54 +814,54 @@ html, body {
 
 .dcd-kicker {
     display: inline-flex;
-    padding: 0.2rem 0.6rem;
+    padding: 0.11rem 0.4rem;
     border-radius: 999px;
     border: 1px solid rgba(186, 205, 233, 0.2);
     background: rgba(8, 36, 74, 0.72);
     color: rgba(228, 237, 249, 0.82);
-    font-size: 0.66rem;
-    margin-bottom: 0.4rem;
+    font-size: 0.54rem;
+    margin-bottom: 0.2rem;
 }
 
 .dcd-body {
     flex: 1;
     overflow-y: auto;
     scroll-behavior: smooth;
-    padding: 0.75rem 1.6rem 0.65rem;
+    padding: 0.33rem 0.88rem 0.3rem;
     scrollbar-width: thin;
     scrollbar-color: var(--display-primary) transparent;
 }
 
 .dcd-title {
     font-family: 'Sora', sans-serif;
-    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-size: clamp(0.98rem, 1.65vw, 1.36rem);
     font-weight: 800;
     color: #e8f0fb;
 }
 
 .dcd-summary {
     max-width: 900px;
-    margin-top: 0.32rem;
+    margin-top: 0.24rem;
     color: rgba(255,255,255,0.92);
-    line-height: 1.48;
-    font-size: clamp(0.82rem, 1.2vw, 0.98rem);
+    line-height: 1.22;
+    font-size: clamp(0.61rem, 0.82vw, 0.73rem);
 }
 
 .dcd-summary-points {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.32rem;
-    margin-top: 0.45rem;
+    gap: 0.18rem;
+    margin-top: 0.22rem;
 }
 
 .dcd-summary-point {
-    padding: 0.2rem 0.45rem;
+    padding: 0.1rem 0.28rem;
     border-radius: 999px;
     background: rgba(13, 40, 78, 0.72);
     border: 1px solid rgba(126, 231, 245, 0.32);
     color: rgba(255, 255, 255, 0.95);
-    font-size: 0.74rem;
-    line-height: 1.25;
+    font-size: 0.56rem;
+    line-height: 1.12;
 }
 
 .dcd-key {
@@ -871,90 +871,90 @@ html, body {
 
 .dcd-topic-tag {
     display: inline-flex;
-    margin-top: 0.2rem;
-    padding: 0.16rem 0.52rem;
+    margin-top: 0.14rem;
+    padding: 0.09rem 0.34rem;
     border-radius: 999px;
-    font-size: 0.62rem;
+    font-size: 0.51rem;
 }
 
 .dcd-meta {
     display: flex;
-    gap: 0.45rem;
+    gap: 0.22rem;
     flex-wrap: wrap;
-    margin-top: 0.48rem;
+    margin-top: 0.24rem;
 }
 
 .dcd-meta-pill {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.28rem 0.55rem;
-    border-radius: 10px;
+    gap: 0.2rem;
+    padding: 0.14rem 0.34rem;
+    border-radius: 8px;
     border: 1px solid rgba(255,255,255,0.08);
     background: rgba(0, 12, 30, 0.34);
     color: rgba(255,255,255,0.6);
-    font-size: 0.76rem;
+    font-size: 0.56rem;
 }
 
 .dcd-meta-pill strong {
     color: var(--display-primary);
     font-family: 'Sora', sans-serif;
-    font-size: 0.84rem;
+    font-size: 0.62rem;
 }
 
 .dcd-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
-    gap: 0.65rem;
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+    gap: 0.32rem;
     align-items: start;
 }
 
 .dcd-insights {
-    padding: 0.62rem 0.72rem;
-    border-radius: 12px;
+    padding: 0.36rem 0.44rem;
+    border-radius: 8px;
     background: rgba(0, 20, 52, 0.78);
     border: 1px solid rgba(126, 231, 245, 0.18);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 .dcd-insights-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
-    margin-top: 0.45rem;
+    gap: 0.26rem;
+    margin-top: 0.22rem;
 }
 
 .dcd-insight-card {
-    min-height: 58px;
-    padding: 0.42rem 0.5rem;
-    border-radius: 10px;
+    min-height: 42px;
+    padding: 0.24rem 0.28rem;
+    border-radius: 8px;
     background: rgba(10, 37, 72, 0.75);
     border: 1px solid rgba(126, 231, 245, 0.18);
     color: rgba(255, 255, 255, 0.95);
-    font-size: 0.79rem;
-    line-height: 1.35;
+    font-size: 0.6rem;
+    line-height: 1.16;
     display: flex;
     align-items: flex-start;
 }
 
 .dcd-takeaway {
-    padding: 0.62rem 0.72rem;
-    border-radius: 12px;
+    padding: 0.36rem 0.44rem;
+    border-radius: 8px;
     background: rgba(3, 28, 66, 0.88);
     border: 1px solid rgba(126, 231, 245, 0.3);
-    box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
 .dcd-takeaway-label {
     color: rgba(255,255,255,0.55);
-    font-size: 0.66rem;
-    margin-bottom: 0.24rem;
+    font-size: 0.53rem;
+    margin-bottom: 0.1rem;
 }
 
 .dcd-takeaway-text {
     font-family: 'Sora', sans-serif;
-    font-size: clamp(0.86rem, 1.2vw, 1.04rem);
-    line-height: 1.45;
+    font-size: clamp(0.62rem, 0.76vw, 0.72rem);
+    line-height: 1.2;
     color: #fff;
 }
 
@@ -962,33 +962,33 @@ html, body {
 .dcd-side {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.32rem;
 }
 
 .dcd-section {
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
-    padding: 0.62rem 0.72rem;
-    border-radius: 12px;
+    gap: 0.14rem;
+    padding: 0.36rem 0.44rem;
+    border-radius: 8px;
     background: rgba(0, 20, 52, 0.78);
     border: 1px solid rgba(126, 231, 245, 0.18);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 .dcd-label {
-    font-size: clamp(0.76rem, 1vw, 0.9rem);
+    font-size: clamp(0.56rem, 0.68vw, 0.66rem);
     font-weight: 700;
     color: #c9dbf6;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     opacity: 1;
 }
 
 .dcd-text {
-    font-size: clamp(0.79rem, 1.05vw, 0.95rem);
+    font-size: clamp(0.58rem, 0.74vw, 0.67rem);
     color: rgba(255, 255, 255, 0.97);
-    line-height: 1.45;
+    line-height: 1.2;
 }
 
 .dcd-list {
@@ -997,52 +997,52 @@ html, body {
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.18rem;
 }
 
 .dcd-list li {
     background: rgba(10, 37, 72, 0.75);
     border: 1px solid rgba(126, 231, 245, 0.3);
     border-radius: 999px;
-    padding: 0.22rem 0.52rem;
-    font-size: clamp(0.7rem, 0.95vw, 0.82rem);
+    padding: 0.1rem 0.3rem;
+    font-size: clamp(0.52rem, 0.65vw, 0.59rem);
     color: rgba(255, 255, 255, 0.96);
-    line-height: 1.28;
+    line-height: 1.12;
 }
 
 .dcd-panel {
-    padding: 0.62rem 0.72rem;
-    border-radius: 12px;
+    padding: 0.36rem 0.44rem;
+    border-radius: 8px;
     background: rgba(0, 20, 52, 0.78);
     border: 1px solid rgba(126, 231, 245, 0.18);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 .dcd-panel-title {
-    font-size: 0.8rem;
+    font-size: 0.58rem;
     font-weight: 700;
     color: #c9dbf6;
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.22rem;
     letter-spacing: 0.04em;
 }
 
 .dcd-example {
-    padding: 0.62rem 0.72rem;
+    padding: 0.36rem 0.44rem;
     background: rgba(10, 37, 72, 0.8);
     border-inline-start: 3px solid #c9dbf6;
-    border-radius: 12px;
-    font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+    border-radius: 8px;
+    font-size: clamp(0.56rem, 0.7vw, 0.64rem);
     color: rgba(255, 255, 255, 0.95);
-    line-height: 1.45;
+    line-height: 1.2;
 }
 
 .dcd-example-label {
     display: inline-block;
     font-weight: 700;
     color: #c9dbf6;
-    margin-left: 0.28rem;
-    margin-bottom: 0.2rem;
-    font-size: 0.75rem;
+    margin-left: 0.2rem;
+    margin-bottom: 0.14rem;
+    font-size: 0.54rem;
 }
 
 @media (max-width: 900px) {
