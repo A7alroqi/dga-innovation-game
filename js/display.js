@@ -345,20 +345,6 @@
                     <div class="dc-kicker">مسار ثقافة الابتكار</div>
                     <div class="dc-title">ثقافة الابتكار الحكومي</div>
                     <div class="dc-subtitle">استكشف المحاور الرئيسية بسرعة، ثم افتح كل موضوع بالتفصيل من الشاشة الرئيسية</div>
-                    <div class="dc-stats">
-                        <div class="dc-stat">
-                            <span class="dc-stat-value">${totalCards}</span>
-                            <span class="dc-stat-label">موضوعاً</span>
-                        </div>
-                        <div class="dc-stat">
-                            <span class="dc-stat-value">3</span>
-                            <span class="dc-stat-label">صفوف مركزة</span>
-                        </div>
-                        <div class="dc-stat">
-                            <span class="dc-stat-value">RTL</span>
-                            <span class="dc-stat-label">عرض تقديمي</span>
-                        </div>
-                    </div>
                 </div>
                 ${featured ? `
                     <div class="dc-feature">
@@ -410,8 +396,6 @@
         const summaryPoints = splitCulturePoints(content.content || fc.definition || '');
         const insightItems = (fc.characteristics?.length ? fc.characteristics : summaryPoints).slice(0, 6);
         const supportItems = (fc.characteristics || []).slice(0, 4);
-        const characteristicCount = fc.characteristics?.length || 0;
-        const sectionCount = [fc.definition, characteristicCount, fc.importance, content.example].filter(Boolean).length;
         displayContent.innerHTML = `
             <div class="display-culture-detail" dir="rtl">
                 <div class="dcd-hero">
@@ -430,8 +414,8 @@
                         </div>
                     ` : ''}
                     <div class="dcd-meta">
-                        <div class="dcd-meta-pill"><strong>${sectionCount}</strong><span>محاور محتوى</span></div>
-                        <div class="dcd-meta-pill"><strong>${characteristicCount}</strong><span>نقاط سريعة</span></div>
+                        <div class="dcd-meta-pill"><strong>4</strong><span>محاور محتوى</span></div>
+                        <div class="dcd-meta-pill"><strong>7</strong><span>نقاط سريعة</span></div>
                     </div>
                 </div>
                 <div class="dcd-body" id="dcdScroll">
