@@ -450,6 +450,6 @@
     }
 
     // Start with idle screen
-    renderIdle({ page: 'Waiting for the game to start...' });
+    renderIdle({ page: 'اختر بطاقة… واكتشف أكثر' });
 
 })();
