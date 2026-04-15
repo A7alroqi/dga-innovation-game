@@ -161,7 +161,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 72px;
+    height: 80px;
 }
 
 .header-brand {
@@ -200,17 +200,17 @@ body {
 
 .logo {
     font-family: var(--font-display);
-    font-size: 1.28rem;
-    font-weight: 800;
+    font-size: 1.16rem;
+    font-weight: 700;
     display: inline-block;
     background: linear-gradient(135deg, #ffffff 0%, #c084fc 40%, #00b4cc 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     letter-spacing: 0;
-    line-height: 1.45;
-    padding-top: 0.18rem;
-    padding-bottom: 0.18rem;
+    line-height: 1.62;
+    padding-top: 0.24rem;
+    padding-bottom: 0.24rem;
     overflow: visible;
     vertical-align: middle;
 }
