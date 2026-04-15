@@ -14,8 +14,8 @@ class View {
         this.app.innerHTML = `
             <div class="home-container fade-in">
                 <div class="home-header">
-                    <h2 class="home-title">IGNITE</h2>
-                    <p class="home-subtitle">Think it. Play it. Change it.</p>
+                    <h2 class="home-title">أفق الابتكار</h2>
+                    <p class="home-subtitle">ابدأ… واكتشف عالم الابتكار</p>
                       <p class="home-description" dir="rtl" lang="ar">
             استكشف عالم الابتكار الحكومي، وتعرّف على مفاهيمه ومنهجياته<br>
             اضغط على البطاقات لاكتشاف المزيد

@@ -21,11 +21,11 @@
 .home-header > * { position: relative; z-index: 1; }
 
 .home-title {
-    font-family: 'Sora', 'Inter', sans-serif;
-    font-size: clamp(4rem, 11vw, 8rem);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 5.2rem);
     font-weight: 900;
     line-height: 1.0;
-    letter-spacing: -2.4px;
+    letter-spacing: 0;
     margin-bottom: 0.8rem;
     background: linear-gradient(135deg,
         #ffffff   0%,
@@ -41,13 +41,13 @@
 }
 
 .home-subtitle {
-    font-size: clamp(0.92rem, 2vw, 1.12rem);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
     font-weight: 600;
     color: #00b4cc;
     margin-bottom: 1rem;
-    font-family: 'Sora', 'Inter', sans-serif;
-    letter-spacing: 2.4px;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    text-transform: none;
     opacity: 0;
     animation: fadeInUp 0.7s 0.15s ease forwards;
 }
