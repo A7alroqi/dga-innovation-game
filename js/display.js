@@ -344,6 +344,7 @@
                 <div class="dc-header">
                     <div class="dc-kicker">مسار ثقافة الابتكار</div>
                     <div class="dc-title">ثقافة الابتكار الحكومي</div>
+                    <div class="dc-touch-hint">اختر بطاقة واكتشف المزيد</div>
                     <div class="dc-subtitle">استكشف المحاور الرئيسية بسرعة، ثم افتح كل موضوع بالتفصيل من الشاشة الرئيسية</div>
                 </div>
                 ${featured ? `

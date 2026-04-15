@@ -16,9 +16,10 @@ class View {
                 <div class="home-header">
                     <h2 class="home-title">IGNITE</h2>
                     <p class="home-subtitle">Think it. Play it. Change it.</p>
-                    <p class="home-description">
-                        استكشف عالم الابتكار الحكومي، وتعرّف على مفاهيمه ومنهجياته، واختبر معرفتك من خلال تجارب تفاعلية ممتعة.
-                    </p>
+                      <p class="home-description" dir="rtl" lang="ar">
+            استكشف عالم الابتكار الحكومي، وتعرّف على مفاهيمه ومنهجياته<br>
+            اضغط على البطاقات لاكتشاف المزيد
+        </p>
                 </div>
 
                 <div class="home-options">
@@ -63,6 +64,8 @@ class View {
                         </div>
                     </div>
                 </div>
+
+                <div class="culture-touch-hint">اختر بطاقة واكتشف المزيد</div>
 
                 <div class="culture-cards" id="cultureCards">
                     ${cultureContent.map(content => `
@@ -331,7 +334,7 @@ class View {
                     <div id="feedbackContainer"></div>
                 </div>
 
-                <button class="back-game-btn" id="quitQuiz">Quit Game</button>
+                <button class="back-game-btn" id="quitQuiz">خروج</button>
             </div>
         `;
     }
@@ -376,7 +379,7 @@ class View {
                     </div>
                 </div>
 
-                <button class="back-game-btn" id="quitMatch">Quit Game</button>
+                <button class="back-game-btn" id="quitMatch">خروج</button>
             </div>
         `;
     }
@@ -409,7 +412,7 @@ class View {
                 </div>
 
                 <div id="xoQuestion"></div>
-                <button class="back-game-btn" id="quitXO">Quit Game</button>
+                <button class="back-game-btn" id="quitXO">خروج</button>
             </div>
         `;
     }

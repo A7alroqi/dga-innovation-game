@@ -30,7 +30,7 @@ html, body {
         radial-gradient(ellipse at 20% 50%, rgba(107,59,160,0.2) 0%, transparent 55%),
         radial-gradient(ellipse at 80% 20%, rgba(0,180,204,0.14) 0%, transparent 50%);
     color: var(--display-text);
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-body);
 }
 
 /* ── Header ─────────────────────────────────────── */
@@ -50,7 +50,7 @@ html, body {
 .display-logo {
     font-size: 1.6rem;
     font-weight: 900;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Sora', 'Inter', sans-serif;
     background: linear-gradient(135deg, #ffffff 0%, #c084fc 40%, #00b4cc 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -487,10 +487,16 @@ html, body {
 }
 
 .dc-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.8rem, 3.2vw, 2.5rem);
     font-weight: 800;
     color: #e8f0fb;
+}
+
+.dc-touch-hint {
+    margin-top: 0.45rem;
+    color: rgba(255,255,255,0.66);
+    font-size: 0.92rem;
 }
 
 .dc-subtitle {
@@ -510,7 +516,7 @@ html, body {
 }
 
 .dc-stat-value {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 800;
     color: var(--display-primary);
@@ -601,7 +607,7 @@ html, body {
 }
 
 .dc-feature-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.55rem);
     font-weight: 800;
     color: #fff;
@@ -625,7 +631,7 @@ html, body {
 }
 
 .dc-feature-side-value {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 800;
     color: var(--display-primary);
@@ -719,7 +725,7 @@ html, body {
 }
 
 .dc-card-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.08rem, 1.7vw, 1.3rem);
     font-weight: 700;
     color: #fff;
@@ -822,7 +828,7 @@ html, body {
 }
 
 .dcd-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.1rem, 1.85vw, 1.54rem);
     font-weight: 800;
     color: #e8f0fb;
@@ -887,7 +893,7 @@ html, body {
 
 .dcd-meta-pill strong {
     color: var(--display-primary);
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.7rem;
 }
 
@@ -941,7 +947,7 @@ html, body {
 }
 
 .dcd-takeaway-text {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(0.7rem, 0.88vw, 0.82rem);
     line-height: 1.28;
     color: #fff;
@@ -1060,7 +1066,7 @@ html, body {
 }
 
 .dtl-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.5rem, 3.2vw, 2.2rem);
     font-weight: 700;
     background: linear-gradient(135deg, var(--display-primary), var(--display-secondary));
@@ -1151,7 +1157,7 @@ html, body {
 
 .dtl-year {
     margin-bottom: 0.45rem;
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.35rem, 2vw, 1.65rem);
     font-weight: 800;
     line-height: 1;
@@ -1164,7 +1170,7 @@ html, body {
 .dtl-card-title {
     margin-bottom: 0.65rem;
     color: var(--display-text);
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.55;

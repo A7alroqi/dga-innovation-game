@@ -6,10 +6,41 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+@font-face {
+    font-family: 'DGA Diodrum Arabic';
+    src: url('../DGA-FONT/DiodrumArabic-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DGA Diodrum Arabic';
+    src: url('../DGA-FONT/DiodrumArabic-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DGA Diodrum Arabic';
+    src: url('../DGA-FONT/DiodrumArabic-Semibold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DGA Diodrum Arabic';
+    src: url('../DGA-FONT/DiodrumArabic-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
 /* ══════════════════════════════════════════════
    CSS Variables
 ══════════════════════════════════════════════ */
 :root {
+    --font-body: 'DGA Diodrum Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-display: 'DGA Diodrum Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
     /* Brand */
     --purple:      #6b3ba0;
     --purple-l:    #9b6bca;
@@ -70,7 +101,7 @@ body {
     --bg-spot-1: rgba(107,59,160,0.22);
     --bg-spot-2: rgba(0,180,204,0.15);
     --bg-spot-3: rgba(0,10,30,0.9);
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     background: #001f47;
     background-image:
         radial-gradient(ellipse at 15% 40%, var(--bg-spot-1) 0%, transparent 55%),
@@ -206,6 +237,25 @@ body {
     box-shadow: 0 4px 16px rgba(0,180,204,0.15);
 }
 
+.nav-btn-bottom {
+    position: fixed;
+    inset-inline-end: 24px;
+    bottom: 24px;
+    z-index: 120;
+    min-width: 120px;
+    padding: 0.82rem 1.3rem;
+    background: rgba(0,20,52,0.88);
+    border-color: rgba(0,180,204,0.28);
+    color: var(--t1);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,180,204,0.1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-btn-bottom:hover {
+    background: rgba(0,32,78,0.95);
+}
+
 .score-display { display: none; }
 
 /* ══════════════════════════════════════════════
@@ -301,7 +351,7 @@ body {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 3rem 1.5rem;
+    padding: 3rem 1.5rem 6.5rem;
     overflow-y: auto;
     position: relative;
     z-index: 1;
@@ -317,6 +367,14 @@ body {
     letter-spacing: 0.3px;
     position: relative;
     z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .nav-btn-bottom {
+        inset-inline: 16px;
+        bottom: 16px;
+        width: auto;
+    }
 }
 
 /* ══════════════════════════════════════════════

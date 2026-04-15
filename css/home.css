@@ -45,6 +45,7 @@
     font-weight: 600;
     color: #00b4cc;
     margin-bottom: 1rem;
+    font-family: 'Sora', 'Inter', sans-serif;
     letter-spacing: 2.4px;
     text-transform: uppercase;
     opacity: 0;
@@ -57,6 +58,8 @@
     max-width: 640px;
     margin: 0 auto 2.15rem;
     line-height: 1.86;
+    direction: rtl;
+    text-align: center;
     opacity: 0;
     animation: fadeInUp 0.7s 0.28s ease forwards;
 }
@@ -166,7 +169,7 @@
 }
 
 .option-title {
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
     color: #ffffff;
@@ -186,7 +189,7 @@
     padding: 0.9rem;
     border: none;
     border-radius: 13px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;

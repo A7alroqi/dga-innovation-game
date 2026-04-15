@@ -14,7 +14,7 @@
     margin-bottom: 3.5rem;
 }
 .timeline-title {
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 2.2rem;
     font-weight: 800;
     background: linear-gradient(135deg, #ffffff, #00b4cc);
@@ -116,7 +116,7 @@
 
 /* Year */
 .tl-year {
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.65rem;
     font-weight: 900;
     background: linear-gradient(135deg, #00b4cc, #6b3ba0);
@@ -129,7 +129,7 @@
 
 /* Event title */
 .tl-title {
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.02rem;
     font-weight: 700;
     color: #ffffff;
