@@ -148,8 +148,8 @@
         stopCultureAutoFocus();
         displayContent.innerHTML = `
             <div class="display-idle">
-                <div class="idle-logo">IGNITE</div>
-                <div class="idle-tagline">Think it. Play it. Change it.</div>
+                <div class="idle-logo">أفق الابتكار</div>
+                <div class="idle-tagline">ابدأ… واكتشف عالم الابتكار</div>
                 ${page ? `<div class="idle-page-label">${page}</div>` : ''}
                 <div class="idle-dots">
                     <span></span><span></span><span></span>

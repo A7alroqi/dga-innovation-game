@@ -50,12 +50,12 @@ html, body {
 .display-logo {
     font-size: 1.6rem;
     font-weight: 900;
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     background: linear-gradient(135deg, #ffffff 0%, #c084fc 40%, #00b4cc 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    letter-spacing: 2px;
+    letter-spacing: 0;
 }
 
 .display-score-badge {
@@ -96,14 +96,14 @@ html, body {
 .idle-logo {
     font-size: 5.5rem;
     font-weight: 900;
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: var(--font-display);
     background: linear-gradient(135deg, #ffffff 0%, #c084fc 35%, #00b4cc 70%, #00d4f0 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 1rem;
     animation: glow 3s ease-in-out infinite;
-    letter-spacing: 4px;
+    letter-spacing: 0;
 }
 
 .idle-tagline {
