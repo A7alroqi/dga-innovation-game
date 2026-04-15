@@ -24,9 +24,11 @@
     font-family: var(--font-display);
     font-size: clamp(3rem, 8vw, 5.2rem);
     font-weight: 900;
-    line-height: 1.0;
+    line-height: 1.18;
     letter-spacing: 0;
     margin-bottom: 0.8rem;
+    padding-top: 0.08em;
+    padding-bottom: 0.08em;
     background: linear-gradient(135deg,
         #ffffff   0%,
         #c084fc   28%,
@@ -48,6 +50,7 @@
     font-family: var(--font-display);
     letter-spacing: 0;
     text-transform: none;
+    line-height: 1.35;
     opacity: 0;
     animation: fadeInUp 0.7s 0.15s ease forwards;
 }
