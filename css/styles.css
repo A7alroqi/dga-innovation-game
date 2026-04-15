@@ -161,13 +161,14 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 60px;
+    height: 72px;
 }
 
 .header-brand {
     display: flex;
     align-items: center;
     gap: 0.7rem;
+    min-height: 100%;
 }
 
 .logo-mark {
@@ -199,7 +200,7 @@ body {
 
 .logo {
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.28rem;
     font-weight: 800;
     display: inline-block;
     background: linear-gradient(135deg, #ffffff 0%, #c084fc 40%, #00b4cc 100%);
@@ -207,9 +208,11 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     letter-spacing: 0;
-    line-height: 1.22;
-    padding-top: 0.08rem;
-    padding-bottom: 0.08rem;
+    line-height: 1.45;
+    padding-top: 0.18rem;
+    padding-bottom: 0.18rem;
+    overflow: visible;
+    vertical-align: middle;
 }
 
 .logo span { -webkit-text-fill-color: inherit; }
