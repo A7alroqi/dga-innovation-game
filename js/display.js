@@ -347,23 +347,6 @@
                     <div class="dc-touch-hint">اختر بطاقة واكتشف المزيد</div>
                     <div class="dc-subtitle">استكشف المحاور الرئيسية بسرعة، ثم افتح كل موضوع بالتفصيل من الشاشة الرئيسية</div>
                 </div>
-                ${featured ? `
-                    <div class="dc-feature">
-                        <div class="dc-feature-icon">${featuredVisual.icon}</div>
-                        <div class="dc-feature-body">
-                            <div class="dc-feature-top">
-                                <span class="dc-feature-tag">${featuredVisual.tag}</span>
-                                <span class="dc-feature-note">موضوع افتتاحي</span>
-                            </div>
-                            <div class="dc-feature-title">${featured.title}</div>
-                            <div class="dc-feature-desc">${featured.description}</div>
-                        </div>
-                        <div class="dc-feature-side">
-                            <div class="dc-feature-side-value">${String(totalCards).padStart(2, '0')}</div>
-                            <div class="dc-feature-side-label">محور معرفي</div>
-                        </div>
-                    </div>
-                ` : ''}
                 <div class="dc-grid" id="dcScroll">
                     ${remainingCards.map((c, i) => {
                         const visual = getCultureVisual(c.id);
