@@ -864,6 +864,11 @@ html, body {
 .dcd-key {
     color: #c9dbf6;
     font-weight: 700;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
 }
 
 .dcd-topic-tag {
@@ -901,8 +906,8 @@ html, body {
 
 .dcd-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
-    gap: 0.42rem;
+    grid-template-columns: minmax(0, 1.68fr) minmax(250px, 0.78fr);
+    gap: 0.5rem;
     align-items: start;
 }
 
@@ -917,21 +922,21 @@ html, body {
 .dcd-insights-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.34rem;
-    margin-top: 0.3rem;
+    gap: 0.26rem;
+    margin-top: 0.24rem;
 }
 
 .dcd-insight-card {
-    min-height: 50px;
-    padding: 0.3rem 0.36rem;
+    min-height: 44px;
+    padding: 0.24rem 0.4rem;
     border-radius: 9px;
     background: rgba(10, 37, 72, 0.75);
     border: 1px solid rgba(126, 231, 245, 0.18);
     color: rgba(255, 255, 255, 0.95);
     font-size: 0.67rem;
-    line-height: 1.22;
+    line-height: 1.26;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .dcd-takeaway {
@@ -960,6 +965,12 @@ html, body {
     display: flex;
     flex-direction: column;
     gap: 0.42rem;
+}
+
+.dcd-side {
+    max-width: 340px;
+    justify-self: end;
+    width: 100%;
 }
 
 .dcd-section {
@@ -992,23 +1003,26 @@ html, body {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.24rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.22rem;
 }
 
 .dcd-list li {
     background: rgba(10, 37, 72, 0.75);
     border: 1px solid rgba(126, 231, 245, 0.3);
     border-radius: 999px;
-    padding: 0.14rem 0.4rem;
+    padding: 0.14rem 0.42rem;
     font-size: clamp(0.58rem, 0.74vw, 0.67rem);
     color: rgba(255, 255, 255, 0.96);
-    line-height: 1.2;
+    line-height: 1.22;
+    display: block;
+    width: 100%;
+    text-align: right;
 }
 
 .dcd-panel {
-    padding: 0.48rem 0.58rem;
+    padding: 0.42rem 0.5rem;
     border-radius: 10px;
     background: rgba(0, 20, 52, 0.78);
     border: 1px solid rgba(126, 231, 245, 0.18);
@@ -1019,12 +1033,12 @@ html, body {
     font-size: 0.66rem;
     font-weight: 700;
     color: #c9dbf6;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.24rem;
     letter-spacing: 0.04em;
 }
 
 .dcd-example {
-    padding: 0.48rem 0.58rem;
+    padding: 0.42rem 0.5rem;
     background: rgba(10, 37, 72, 0.8);
     border-inline-start: 3px solid #c9dbf6;
     border-radius: 10px;

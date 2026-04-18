@@ -122,7 +122,7 @@
     }
 
     function cultureListItems(arr) {
-        return arr ? arr.map((x) => `<li>${emphasizeCultureText(x)}</li>`).join('') : '';
+        return arr ? arr.map((x) => `<li>${x}</li>`).join('') : '';
     }
 
     /* ── Scroll Helper ───────────────────────────────── */
@@ -376,7 +376,6 @@
         stopCultureAutoFocus();
         const fc = content.fullContent || {};
         const visual = getCultureVisual(content.id);
-        const takeaway = getCultureTakeaway(content);
         const summaryPoints = splitCulturePoints(content.content || fc.definition || '');
         const insightItems = (fc.characteristics?.length ? fc.characteristics : summaryPoints).slice(0, 6);
         const supportItems = (fc.characteristics || []).slice(0, 4);
@@ -396,12 +395,11 @@
                 <div class="dcd-body" id="dcdScroll">
                     <div class="dcd-layout">
                         <div class="dcd-main">
-                            ${takeaway ? `<div class="dcd-takeaway"><div class="dcd-takeaway-label">الخلاصة</div><div class="dcd-takeaway-text">${emphasizeCultureText(takeaway)}</div></div>` : ''}
                             ${insightItems.length ? `
                                 <div class="dcd-insights">
                                     <div class="dcd-panel-title">محاور سريعة</div>
                                     <div class="dcd-insights-grid">
-                                        ${insightItems.map((item) => `<div class="dcd-insight-card">${emphasizeCultureText(item)}</div>`).join('')}
+                                        ${insightItems.map((item) => `<div class="dcd-insight-card">${item}</div>`).join('')}
                                     </div>
                                 </div>
                             ` : ''}
