@@ -118,7 +118,7 @@ class QuizGame {
         } else if (percentage >= 70) {
             message = 'Great job! You have a solid understanding of innovation. 👍';
         } else if (percentage >= 50) {
-            message = 'Good effort! Keep learning more about innovation. 📚';
+            message = 'Good effort! Keep learning more about innovation. ';
         } else {
             message = 'Keep trying! Review the innovation concepts and play again. 💪';
         }

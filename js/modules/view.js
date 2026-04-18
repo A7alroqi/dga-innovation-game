@@ -466,7 +466,7 @@ class View {
             <div class="game-container fade-in">
                 <div class="game-results">
                     <div class="results-icon">${score >= totalPoints * 0.7 ? '🎉' : '💪'}</div>
-                    <h2 class="results-title">Game Over!</h2>
+                    <h2 class="results-title">Keep Exploring!</h2>
                     <p class="results-score">your score in ${gameName}</p>
                     <div class="results-score-value">${score}/${totalPoints}</div>
                     <p class="results-message">${message}</p>
@@ -489,7 +489,7 @@ class View {
     showFeedback(isCorrect, explanation) {
         const feedbackDiv = document.getElementById('feedbackContainer');
         const feedbackClass = isCorrect ? 'correct' : 'incorrect';
-        const feedbackText = isCorrect ? '✓ Correct!' : '✗ Incorrect!';
+        const feedbackText = isCorrect ? '✓ Correct' : '✗ Incorrect';
         
         feedbackDiv.innerHTML = `
             <div class="feedback ${feedbackClass}">
