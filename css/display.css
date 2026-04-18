@@ -1178,6 +1178,8 @@ html, body {
     font-weight: 800;
     display: inline-block;
     padding-inline: 0.12rem;
+    direction: ltr;
+    unicode-bidi: isolate;
     line-height: 1;
     background: linear-gradient(135deg, var(--display-primary), var(--display-secondary));
     -webkit-background-clip: text;

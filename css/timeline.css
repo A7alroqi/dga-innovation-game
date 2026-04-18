@@ -121,6 +121,8 @@
     font-weight: 900;
     display: inline-block;
     padding-inline: 0.12rem;
+    direction: ltr;
+    unicode-bidi: isolate;
     background: linear-gradient(135deg, #00b4cc, #6b3ba0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
