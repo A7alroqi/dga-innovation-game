@@ -22,8 +22,24 @@ class QuizGame {
         return shuffled;
     }
 
+    _shuffleQuestionOptions(question) {
+        const indexedOptions = question.options.map((option, index) => ({
+            option,
+            isCorrect: index === question.correctAnswer
+        }));
+        const shuffledOptions = this._shuffle(indexedOptions);
+
+        return {
+            ...question,
+            options: shuffledOptions.map(({ option }) => option),
+            correctAnswer: shuffledOptions.findIndex(({ isCorrect }) => isCorrect)
+        };
+    }
+
     _pickRandomQuestions(count = 10) {
-        return this._shuffle(quizQuestions).slice(0, Math.min(count, quizQuestions.length));
+        return this._shuffle(quizQuestions)
+            .slice(0, Math.min(count, quizQuestions.length))
+            .map((question) => this._shuffleQuestionOptions(question));
     }
 
     start() {
