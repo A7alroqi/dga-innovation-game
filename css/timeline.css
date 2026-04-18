@@ -116,21 +116,27 @@
 
 /* Year */
 .tl-year {
-    font-family: var(--font-display);
+    font-family: var(--font-display), sans-serif;
     font-size: 1.65rem;
-    font-weight: 700;
-    display: inline-block;
-    padding-inline: 0;
-    direction: ltr;
+    font-weight: 650;
+    display: block;
+    width: fit-content;
     unicode-bidi: isolate;
     white-space: nowrap;
+    overflow: visible;
+    line-height: 1.2;
+    padding-inline: 0.15rem;
+    margin-bottom: 0.5rem;
     letter-spacing: 0;
+    font-variant-numeric: tabular-nums lining-nums;
+
     background: linear-gradient(135deg, #00b4cc, #6b3ba0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    line-height: 1;
-    margin-bottom: 0.5rem;
+}
+.tl-card {
+    overflow: visible;
 }
 
 /* Event title */

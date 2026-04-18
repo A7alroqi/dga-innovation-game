@@ -1177,7 +1177,7 @@ html, body {
     font-size: clamp(1.35rem, 2vw, 1.65rem);
     font-weight: 700;
     display: inline-block;
-    padding-inline: 0;
+    padding-inline: 0.04rem;
     direction: ltr;
     unicode-bidi: isolate;
     white-space: nowrap;
