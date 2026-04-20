@@ -1,3 +1,4 @@
+
 // Timeline Events - Digital transformation history of Saudi Arabia (Enhanced UX Version)
 
 const timelineEvents = [
