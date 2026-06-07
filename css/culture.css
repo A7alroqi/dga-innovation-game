@@ -18,7 +18,7 @@
     font-family: var(--font-display);
     font-size: 1.9rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #ffffff, #00b4cc);
+    background: linear-gradient(135deg, var(--text-dark), var(--main));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -27,7 +27,7 @@
 }
 
 .culture-touch-hint {
-    color: #ffffff;
+    color: var(--text-dark);
     font-size: 1.05rem;
     font-weight: 700;
     text-align: center;
@@ -43,20 +43,20 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.88rem;
-    color: rgba(255,255,255,0.38);
+    color: var(--muted-text);
     justify-content: center;
 }
 .breadcrumb-btn {
     background: none;
     border: none;
-    color: #00b4cc;
+    color: var(--main);
     cursor: pointer;
     font-size: 0.88rem;
     font-family: inherit;
     transition: color 0.2s ease;
     padding: 0;
 }
-.breadcrumb-btn:hover { color: #00d4ee; text-decoration: underline; }
+.breadcrumb-btn:hover { color: var(--soft-gold); text-decoration: underline; }
 
 /* ══════════════════════════════════════════════
    Culture Cards Grid
@@ -86,11 +86,11 @@
 }
 
 .culture-card {
-    background: rgba(0,31,71,0.48);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--panel-bg);
+    border: 1px solid var(--border-gray);
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
     transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
     cursor: pointer;
     backdrop-filter: blur(20px);
@@ -105,7 +105,7 @@
     top: 0;
     inset-inline-start: 0;
     width: 3px; height: 100%;
-    background: linear-gradient(180deg, #6b3ba0, #00b4cc);
+    background: linear-gradient(180deg, var(--main), var(--soft-gold));
     opacity: 0.6;
     transition: opacity 0.3s ease;
 }
@@ -113,19 +113,19 @@
 
 .culture-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(0,180,204,0.22);
+    border-color: var(--main-2);
     box-shadow:
-        0 22px 58px rgba(0,0,0,0.5),
-        0 0 34px rgba(0,180,204,0.07);
+        0 22px 58px rgba(0,0,0,0.1),
+        0 0 34px rgba(157,124,54,0.12);
 }
 .culture-card:hover::before { opacity: 1; }
 
 /* Card header strip */
 .card-header {
     background: linear-gradient(135deg,
-        rgba(107,59,160,0.32),
-        rgba(0,180,204,0.12));
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+        rgba(157,124,54,0.15),
+        rgba(199,178,132,0.08));
+    border-bottom: 1px solid var(--border-gray);
     padding: 0.7rem 1rem;
 }
 
@@ -134,22 +134,22 @@
     font-family: var(--font-display);
     font-size: 1.1rem;
     font-weight: 700;
-    color: #ffffff !important;
+    color: var(--text-dark) !important;
     margin-bottom: 0;
     background: none !important;
-    -webkit-text-fill-color: #ffffff !important;
+    -webkit-text-fill-color: var(--text-dark) !important;
 }
 
 .card-content { padding: 0.75rem 1rem; }
 .card-description {
-    color: rgba(255,255,255,0.55);
+    color: var(--muted-text);
     font-size: 0.88rem;
     margin-bottom: 0.6rem;
     line-height: 1.55;
 }
 .card-heading {
     font-weight: 600;
-    color: rgba(255,255,255,0.72);
+    color: var(--text-dark);
     margin-top: 0.4rem;
     margin-bottom: 0.3rem;
     font-size: 0.78rem;
@@ -157,12 +157,12 @@
     letter-spacing: 0.6px;
 }
 .card-example {
-    background: rgba(0,180,204,0.06);
+    background: rgba(157,124,54,0.08);
     padding: 0.5rem 0.75rem;
-    border-inline-start: 2px solid rgba(0,180,204,0.42);
+    border-inline-start: 2px solid var(--main-2);
     border-radius: 6px;
     font-size: 0.83rem;
-    color: rgba(255,255,255,0.68);
+    color: var(--text-dark);
     margin-top: 0.3rem;
     line-height: 1.5;
 }
@@ -170,7 +170,7 @@
 .topic-list { list-style: none; margin-top: 0.4rem; }
 .topic-list li {
     padding: 0.35rem 0;
-    color: rgba(255,255,255,0.52);
+    color: var(--muted-text);
     font-size: 0.87rem;
 }
 .topic-list li::before {
@@ -184,11 +184,11 @@
    Culture Detail (Expanded View)
 ══════════════════════════════════════════════ */
 .culture-detail {
-    background: rgba(0,20,52,0.65);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--panel-bg);
+    border: 1px solid var(--border-gray);
     border-radius: 22px;
     padding: 1.5rem 2rem;
-    box-shadow: 0 8px 48px rgba(0,0,0,0.42);
+    box-shadow: 0 8px 48px rgba(0,0,0,0.08);
     margin-top: 1rem;
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -201,14 +201,14 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #6b3ba0, #00b4cc);
+    background: linear-gradient(90deg, var(--main), var(--soft-gold));
 }
 
 .detail-title {
     font-family: var(--font-display);
     font-size: 1.75rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #ffffff, #00b4cc);
+    background: linear-gradient(135deg, var(--text-dark), var(--main));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -216,7 +216,7 @@
     line-height: 1.25;
 }
 .detail-content {
-    color: rgba(255,255,255,0.58);
+    color: var(--muted-text);
     line-height: 1.65;
     margin-bottom: 1rem;
     font-size: 0.93rem;
@@ -225,14 +225,14 @@
 .detail-section-title {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #00b4cc;
+    color: var(--main);
     margin-bottom: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.75px;
 }
 .detail-list {
     list-style: none;
-    color: rgba(255,255,255,0.58);
+    color: var(--muted-text);
     padding: 0;
 }
 .detail-list li {
@@ -246,7 +246,7 @@
     content: '▸';
     position: absolute;
     inset-inline-start: 0;
-    color: #6b3ba0;
+    color: var(--main);
     font-size: 0.78rem;
     top: 0.2rem;
 }
@@ -256,7 +256,7 @@
     align-items: center;
     gap: 0.4rem;
     margin-bottom: 1.35rem;
-    color: #00b4cc;
+    color: var(--main);
     font-weight: 600;
     cursor: pointer;
     border: none;
@@ -293,9 +293,9 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 2px solid #00b4cc;
-    background: rgba(0, 31, 71, 0.85);
-    color: #00b4cc;
+    border: 2px solid var(--main);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--main);
     font-size: 1.2rem;
     font-weight: 700;
     cursor: pointer;
@@ -308,17 +308,17 @@
 }
 
 .scroll-btn:hover {
-    background: rgba(0, 180, 204, 0.2);
-    border-color: #6b3ba0;
-    color: #6b3ba0;
+    background: rgba(157, 124, 54, 0.2);
+    border-color: var(--dark-gold);
+    color: var(--dark-gold);
     transform: scale(1.1);
-    box-shadow: 0 0 16px rgba(0, 180, 204, 0.4);
+    box-shadow: 0 0 16px rgba(157, 124, 54, 0.4);
 }
 
 .scroll-btn:active {
     transform: scale(0.95);
 }
-.back-btn:hover { color: #00d4ee; transform: translateX(-3px); }
+.back-btn:hover { color: var(--soft-gold); transform: translateX(-3px); }
 
 /* RTL back arrow flip */
 [dir="rtl"] .back-btn::before { content: "→"; }

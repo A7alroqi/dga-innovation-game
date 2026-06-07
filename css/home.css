@@ -21,7 +21,7 @@
 .home-header > * { position: relative; z-index: 1; }
 
 .home-title {
-    font-family: var(--font-display);
+    font-family: var(--font-display, 'DGA Diodrum Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif);
     font-size: clamp(2.2rem, 6.2vw, 4rem);
     font-weight: 700;
     line-height: 1.62;
@@ -30,23 +30,32 @@
     padding-top: 0.28em;
     padding-bottom: 0.28em;
     overflow: visible;
-    background: linear-gradient(135deg,
-        #ffffff   0%,
-        #c084fc   28%,
-        #00b4cc   60%,
-        #00d4f0   100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 28px rgba(0,180,204,0.2);
-    animation: fadeInUp 0.6s ease both, shimmer 5s linear 1s infinite;
+    /* Solid color first for better compatibility */
+    color: var(--main, #9D7C36);
+    animation: fadeInUp 0.6s ease both;
+}
+
+/* Enhanced gradient effect for browsers that support it */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .home-title {
+        background: linear-gradient(135deg,
+            var(--text-dark, #1E1E1E)   0%,
+            var(--main-2, #B8944E)   28%,
+            var(--main, #9D7C36)   60%,
+            var(--dark-gold, #78591F)   100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 28px rgba(166,137,77,0.15);
+        animation: fadeInUp 0.6s ease both, shimmer 5s linear 1s infinite;
+    }
 }
 
 .home-subtitle {
     font-size: clamp(1rem, 1.8vw, 1.2rem);
     font-weight: 600;
-    color: #00b4cc;
+    color: var(--main);
     margin-bottom: 1rem;
     font-family: var(--font-display);
     letter-spacing: 0;
@@ -58,7 +67,7 @@
 
 .home-description {
     font-size: 1.03rem;
-    color: rgba(255,255,255,0.65);
+    color: var(--muted-text);
     max-width: 640px;
     margin: 0 auto 2.15rem;
     line-height: 1.86;
@@ -79,10 +88,10 @@
 }
 
 .option-card {
-    --card-accent: #00b4cc;
-    --card-glow: rgba(0,180,204,0.18);
-    background: rgba(0,31,71,0.48);
-    border: 1px solid rgba(255,255,255,0.08);
+    --card-accent: var(--main);
+    --card-glow: rgba(166,137,77,0.12);
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--border-gray);
     border-radius: 22px;
     padding: 2.5rem 2rem;
     text-align: center;
@@ -104,18 +113,18 @@
 .option-card:nth-child(3) { animation-delay: 0.58s; }
 
 #cultureCard {
-    --card-accent: #00b4cc;
-    --card-glow: rgba(0,180,204,0.2);
+    --card-accent: var(--main);
+    --card-glow: rgba(157,124,54,0.12);
 }
 
 #timelineCard {
-    --card-accent: #9b6bca;
-    --card-glow: rgba(107,59,160,0.24);
+    --card-accent: var(--main-2);
+    --card-glow: rgba(199,178,132,0.15);
 }
 
 #gamesCard {
-    --card-accent: #00a651;
-    --card-glow: rgba(0,166,81,0.22);
+    --card-accent: var(--medium-gold);
+    --card-glow: rgba(138,101,32,0.15);
 }
 
 /* Top gradient accent line */
@@ -151,9 +160,9 @@
 
 .option-card:hover {
     transform: translateY(-10px) scale(1.01);
-    border-color: color-mix(in srgb, var(--card-accent) 52%, rgba(255,255,255,0.16));
+    border-color: color-mix(in srgb, var(--card-accent) 52%, var(--border-gray));
     box-shadow:
-        0 28px 70px rgba(0,0,0,0.5),
+        0 28px 70px rgba(35,38,42,0.12),
         0 0 50px var(--card-glow),
         0 0 0 1px color-mix(in srgb, var(--card-accent) 18%, transparent);
 }
@@ -164,25 +173,25 @@
     font-size: 3.2rem;
     margin-bottom: 1.25rem;
     display: block;
-    filter: drop-shadow(0 0 14px rgba(0,180,204,0.35));
+    filter: drop-shadow(0 0 14px rgba(166,137,77,0.25));
     transition: all 0.38s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .option-card:hover .option-icon {
     transform: scale(1.2) translateY(-5px);
-    filter: drop-shadow(0 0 26px rgba(0,180,204,0.65));
+    filter: drop-shadow(0 0 26px rgba(166,137,77,0.45));
 }
 
 .option-title {
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-dark);
     margin-bottom: 0.65rem;
     letter-spacing: 0.1px;
 }
 
 .option-description {
-    color: rgba(255,255,255,0.62);
+    color: var(--muted-text);
     margin-bottom: 1.85rem;
     font-size: 0.92rem;
     line-height: 1.78;
@@ -198,9 +207,9 @@
     font-weight: 700;
     cursor: pointer;
     transition: all 0.25s ease;
-    background: linear-gradient(135deg, #6b3ba0, #00b4cc);
+    background: var(--grad);
     color: white;
-    box-shadow: 0 4px 20px rgba(107,59,160,0.32);
+    box-shadow: 0 4px 20px rgba(157,124,54,0.25);
     letter-spacing: 0.3px;
     position: relative;
     overflow: hidden;
@@ -218,9 +227,9 @@
 }
 
 .option-btn:hover {
-    background: linear-gradient(135deg, #8b5bc0, #00d0e8);
+    background: var(--grad-h);
     transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(107,59,160,0.48), 0 0 22px rgba(0,180,204,0.22);
+    box-shadow: 0 8px 32px rgba(157,124,54,0.35), 0 0 22px rgba(166,137,77,0.18);
 }
 
 .option-card:hover .option-btn::before {

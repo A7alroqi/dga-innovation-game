@@ -1,0 +1,21 @@
+/* css/vars.css — Custom gold/beige palette variables */
+:root {
+    --main: #9D7C36;
+    --main-2: #C7B284;
+    --dark-gold: #6B511F;
+    --medium-gold: #8A6520;
+    --bronze-gold: #8F6A23;
+    --soft-gold: #A6894D;
+    --light-beige: #D7CCB6;
+    --pale-beige: #EEEBE2;
+    --bg: #FAFAFA;
+    --white: #FFFFFF;
+    --text-dark: #23262A;
+    --muted-text: #A2ABAC;
+    --border-gray: #D5D5D5;
+    --error-red: #C43B32;
+
+    --panel-bg: rgba(237,232,225,0.88);
+    --panel-border: rgba(213,213,213,0.6);
+    --accent-glow: rgba(166,137,77,0.14);
+}

@@ -10,11 +10,66 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/culture.css">
-    <link rel="stylesheet" href="css/games.css">
-    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/vars.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="css/home.css?v=2">
+    <link rel="stylesheet" href="css/culture.css?v=2">
+    <link rel="stylesheet" href="css/games.css?v=2">
+    <link rel="stylesheet" href="css/timeline.css?v=2">
+    
+    <!-- INLINE CSS TO FORCE LOGO VISIBILITY -->
+    <style>
+        /* FORCE LOGO TO BE VISIBLE - FINAL VERSION */
+        .logo,
+        .header-brand .logo,
+        h1.logo {
+            font-family: 'DGA Diodrum Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+            font-size: 1.4rem !important;
+            font-weight: 800 !important;
+            display: inline-block !important;
+            color: #9D7C36 !important;
+            letter-spacing: 0 !important;
+            line-height: 1.62 !important;
+            padding: 0.5rem !important;
+            overflow: visible !important;
+            vertical-align: middle !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            margin: 0 !important;
+            /* Clean background - no debug colors */
+            background: transparent !important;
+            border: none !important;
+            /* Remove any gradient/transparency effects */
+            background-image: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #9D7C36 !important;
+            background-clip: unset !important;
+        }
+        
+        .logo span {
+            -webkit-text-fill-color: #9D7C36 !important;
+        }
+        
+        /* FORCE HOME PAGE TITLE (MIDDLE LOGO) TO BE VISIBLE */
+        .home-title,
+        h2.home-title {
+            font-family: 'DGA Diodrum Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+            font-size: clamp(2.5rem, 6.2vw, 4.5rem) !important;
+            font-weight: 800 !important;
+            color: #9D7C36 !important;
+            letter-spacing: 0 !important;
+            line-height: 1.62 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            /* Remove any gradient/transparency effects */
+            background: transparent !important;
+            background-image: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #9D7C36 !important;
+            background-clip: unset !important;
+            text-shadow: 0 2px 10px rgba(157, 124, 54, 0.3) !important;
+        }
+    </style>
 </head>
 <body>
     <!-- Header Navigation -->
